@@ -588,7 +588,10 @@ function renderRecord(p){
     const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="market-name" style="color:var(--muted)">Record unavailable right now.</span>';return;}
   const h=p.headline;setText('rec-title',h&&h.title?h.title:'The public record.');setText('rec-sub',h&&h.sub?h.sub:'People and our engine callers, counted apart.');
   // A cleared read's paper progress (pulse `signals`): a trade count against the 30-trade gate, never a paper P&L.
-  const sg=(h&&h.cleared&&Array.isArray(p.signals))?p.signals.find(x=>x&&x.paper):null;
+  // Only a read the headline names (h.axes): `signals` also lists Paper reads that didn't clear (the app's
+  // clearedSignals rule, app/lib/signalProgress.mjs; clear-day rehearsal, 2026-11-29).
+  const named=new Set(h&&h.cleared&&Array.isArray(h.axes)?h.axes:[]);
+  const sg=Array.isArray(p.signals)?p.signals.find(x=>x&&x.paper&&named.has(x.axis))||null:null;
   setText('rec-paper',sg?(sg.paper.trades==null?'On paper: count unread right now.':`On paper: ${sg.paper.trades} of ${sg.paper.target} trades. Nothing is armed.`):'');
   // Share: an X post linking the record card (og.nexustradinglabs.com/share/record unfurls into /og/record.png,
   // the same counts as this panel). Dated so X never shows an older day's card. Only once the pulse read.
