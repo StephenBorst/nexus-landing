@@ -94,6 +94,11 @@
     .rec-links{display:flex;gap:16px;flex-wrap:wrap}
     .skel{display:inline-block;height:11px;border-radius:3px;background:linear-gradient(90deg,#17171a 25%,#242428 50%,#17171a 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
     @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    /* First-paint placeholders: shimmer blocks sized like the real content, so nothing shifts when numbers land */
+    .ticker-track.is-skel{animation:none}
+    .ticker-item .skel{height:10px}
+    .mk-loading b{display:inline-block;min-width:3.4ch;height:9px;vertical-align:baseline;border-radius:3px;color:transparent;overflow:hidden;background:linear-gradient(90deg,#17171a 25%,#242428 50%,#17171a 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+    @media(prefers-reduced-motion:reduce){.skel,.mk-loading b{animation:none}}
     /* Scroll-reveal — subtle fade + rise as sections enter view */
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
     .reveal.in{opacity:1;transform:none}
@@ -288,8 +293,8 @@
 
 <!-- ═══════════════════════════════════════ TICKER ═══ -->
 <div class="ticker">
-  <div class="ticker-track" id="ticker-track">
-    <div class="ticker-item"><span class="sym">Loading markets&hellip;</span></div>
+  <div class="ticker-track is-skel" id="ticker-track" aria-busy="true">
+    <div class="ticker-item"><span class="skel" style="width:58px"></span><span class="skel" style="width:52px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:52px"></span><span class="skel" style="width:48px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:62px"></span><span class="skel" style="width:56px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:54px"></span><span class="skel" style="width:50px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:60px"></span><span class="skel" style="width:46px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:56px"></span><span class="skel" style="width:54px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:50px"></span><span class="skel" style="width:52px"></span><span class="skel" style="width:40px"></span></div><div class="ticker-item"><span class="skel" style="width:64px"></span><span class="skel" style="width:48px"></span><span class="skel" style="width:40px"></span></div>
   </div>
 </div>
 
@@ -332,7 +337,7 @@
         <div class="market-row rec-last" id="rec-last"><span class="market-name" style="color:var(--muted)">Last graded</span><span class="skel" style="width:140px"></span></div>
       </div>
       <div class="rec-foot">
-        <span><b id="stat-mkts">&mdash;</b> markets &middot; 24h volume <b id="stat-vol">&mdash;</b> &middot; OI <b id="stat-oi">&mdash;</b> on Orderly</span>
+        <span id="mk-line" class="mk-loading"><b id="stat-mkts">&mdash;</b> markets &middot; 24h volume <b id="stat-vol">&mdash;</b> &middot; OI <b id="stat-oi">&mdash;</b> on Orderly</span>
         <span class="rec-links"><a id="rec-share" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Share on &#120143;</a><a href="https://trade.nexustradinglabs.com/proof">See the record &rarr;</a></span>
       </div>
     </div>
@@ -579,6 +584,7 @@
   </div>
 </footer>
 
+<noscript><style>.mk-loading b{background:none;color:inherit;animation:none}.ticker-track.is-skel{display:none}</style></noscript>
 <script>
 // Live Orderly market data via the public proxy worker — 24h volume, open interest,
 // market count, top markets, and the ticker. Real numbers; fail-soft to skeletons.
@@ -590,23 +596,34 @@ function calcChange(m){const o=parseFloat(m['24h_open']),c=parseFloat(m['24h_clo
 const LEV={};
 async function fetchLeverage(){try{const r=await fetch('https://api.orderly.org/v1/public/info',{headers:{Accept:'application/json'}});const j=await r.json();(j.data?.rows||[]).forEach(m=>{const imr=parseFloat(m.base_imr);if(imr>0)LEV[m.symbol]=Math.round(1/imr);});}catch(e){}}
 function calcLev(m){if(LEV[m.symbol])return LEV[m.symbol];if(m.max_leverage&&m.max_leverage>0)return m.max_leverage;return null;}
-async function getRows(url){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(url,{signal:ctl.signal,headers:{Accept:'application/json'}});if(!r.ok)return[];const j=await r.json();return j.data?.rows||[];}catch(e){return[];}finally{clearTimeout(t);}}
-/* Proxy first, then Orderly's public futures read directly (CORS-open; the app's Board calls it from the browser). 8s cap each, so a hung request can't stall the page. */
-async function fetchData(){const a=await getRows(PROXY);if(a.length)return a;return getRows('https://api-evm.orderly.org/v1/public/futures');}
+/* Strict: resolves with rows or rejects (timeout, HTTP error, empty), so Promise.any can race sources. */
+async function getRowsStrict(url){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),FETCH_MS);try{const r=await fetch(url,{signal:ctl.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('http '+r.status);const j=await r.json();const rows=j.data?.rows||[];if(!rows.length)throw new Error('empty');return rows;}finally{clearTimeout(t);}}
+/* Race the proxy and Orderly's public futures read (CORS-open; the app's Board calls it from the browser): the first good answer wins. 4s cap each, so a hung request can't stall the page. */
+const FETCH_MS=4000;
+async function fetchData(){try{return await Promise.any([getRowsStrict(PROXY),getRowsStrict('https://api-evm.orderly.org/v1/public/futures')]);}catch(e){return[];}}
+/* Last-known real readings, so a repeat visit paints numbers at once. Never invented: only what a live fetch returned, <24h old, replaced by the next live read. */
+const CACHE_KEY='nx_mkts_v1',CACHE_TTL=24*3600*1000;
+function readCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(!c||c.v!==1||!(Date.now()-c.t<CACHE_TTL)||!(c.n>0)||!Array.isArray(c.rows)||!c.rows.length)return null;return c;}catch(e){return null;}}
+function writeCache(ms,vol,oi){try{const rows=uniqueByBase(ms).slice(0,20).map(m=>({symbol:m.symbol,mark_price:m.mark_price,'24h_open':m['24h_open'],'24h_close':m['24h_close']}));localStorage.setItem(CACHE_KEY,JSON.stringify({v:1,t:Date.now(),n:ms.length,vol,oi,rows}));}catch(e){}}
+function setStale(on){['ticker-track','mk-line'].forEach(id=>{const e=document.getElementById(id);if(e){if(on)e.setAttribute('data-stale','');else e.removeAttribute('data-stale');}});}
 /* Orderly appends a market suffix to many symbols (PERP_XLM_USDC_mythos). Show the bare base
    (same rule as the app's bareTicker), and list each base once: the market with the most volume wins. */
 function bareBase(sym){const m=/^PERP_([^_]+)_USDC(?:_.*)?$/.exec(String(sym||''));return(m?m[1]:String(sym||'').replace('PERP_','').replace('_USDC','')).toUpperCase();}
 function uniqueByBase(ms){const seen=new Set();return ms.filter(m=>{const b=bareBase(m.symbol);if(seen.has(b))return false;seen.add(b);return true;});}
-function renderTicker(ms){const el=document.getElementById('ticker-track');if(!el||!ms.length)return;el.style.animation='';const items=uniqueByBase(ms).slice(0,20).map(m=>{const base=bareBase(m.symbol);const sym=base+'/USDC';const chg=calcChange(m);return`<div class="ticker-item"><img class="ticker-logo" src="https://oss.orderly.network/static/symbol_logo/${base}.png" alt="" loading="lazy" onerror="this.style.display='none'"><span class="sym">${sym}</span><span class="price">${fmtPrice(m.mark_price)}</span><span class="${chg>=0?'up':'dn'}">${fmtPct(chg)}</span></div>`;}).join('');el.innerHTML=items+items;}
-function renderStats(ms){const vol=ms.reduce((s,m)=>s+(parseFloat(m['24h_amount'])||0),0);const oi=ms.reduce((s,m)=>s+(parseFloat(m.open_interest)||0),0);const v=document.getElementById('stat-vol'),o=document.getElementById('stat-oi'),mk=document.getElementById('stat-mkts');if(v)v.innerHTML=fmtM(vol);if(o)o.innerHTML=fmtM(oi);if(mk)mk.innerHTML=(Math.floor(ms.length/10)*10)+'<span>+</span>';}
+function renderTicker(ms){const el=document.getElementById('ticker-track');if(!el||!ms.length)return;el.style.animation='';el.classList.remove('is-skel');el.removeAttribute('aria-busy');const items=uniqueByBase(ms).slice(0,20).map(m=>{const base=bareBase(m.symbol);const sym=base+'/USDC';const chg=calcChange(m);return`<div class="ticker-item"><img class="ticker-logo" src="https://oss.orderly.network/static/symbol_logo/${base}.png" alt="" loading="lazy" onerror="this.style.display='none'"><span class="sym">${sym}</span><span class="price">${fmtPrice(m.mark_price)}</span><span class="${chg>=0?'up':'dn'}">${fmtPct(chg)}</span></div>`;}).join('');el.innerHTML=items+items;}
+function paintStats(n,vol,oi){const v=document.getElementById('stat-vol'),o=document.getElementById('stat-oi'),mk=document.getElementById('stat-mkts'),ln=document.getElementById('mk-line');if(ln)ln.classList.remove('mk-loading');if(v)v.innerHTML=fmtM(vol);if(o)o.innerHTML=fmtM(oi);if(mk)mk.innerHTML=(Math.floor(n/10)*10)+'<span>+</span>';}
+function renderStats(ms){const vol=ms.reduce((s,m)=>s+(parseFloat(m['24h_amount'])||0),0);const oi=ms.reduce((s,m)=>s+(parseFloat(m.open_interest)||0),0);paintStats(ms.length,vol,oi);setStale(false);writeCache(ms,vol,oi);}
+/* Repeat visit: draw the last live reading now (marked data-stale), then the fetch below replaces it. */
+let painted=false;
+(function paintCached(){const c=readCache();if(!c)return;renderTicker(c.rows);paintStats(c.n,c.vol,c.oi);setStale(true);painted=true;})();
 // Fail-soft: if the market fetch fails on FIRST load, never sit on an infinite
 // "Loading markets…" under a green LIVE pip (that's a lie). Show a neutral state;
 // a later successful refresh restores everything. Last-good survives across refreshes
 // because a failed refresh returns without clearing already-rendered rows.
 let loaded=false;
-function failSoft(){const tk=document.getElementById('ticker-track');if(tk){tk.style.animation='none';tk.innerHTML='<div class="ticker-item"><span class="sym" style="color:var(--muted)">Live market data temporarily unavailable</span></div>';}['stat-vol','stat-oi','stat-mkts'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});}
+function failSoft(){const ln=document.getElementById('mk-line');if(ln)ln.classList.remove('mk-loading');const tk=document.getElementById('ticker-track');if(tk){tk.classList.remove('is-skel');tk.removeAttribute('aria-busy');tk.style.animation='none';tk.innerHTML='<div class="ticker-item"><span class="sym" style="color:var(--muted)">Live market data temporarily unavailable</span></div>';}['stat-vol','stat-oi','stat-mkts'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});}
 let quickTries=0;
-async function refresh(){const ms=await fetchData();if(Object.keys(LEV).length===0)fetchLeverage();if(!ms.length){if(!loaded){if(quickTries<2){quickTries++;setTimeout(refresh,3000*quickTries);return;}failSoft();}return;}quickTries=0;loaded=true;ms.sort((a,b)=>(parseFloat(b['24h_amount'])||0)-(parseFloat(a['24h_amount'])||0));renderTicker(ms);renderStats(ms);}
+async function refresh(){const ms=await fetchData();if(Object.keys(LEV).length===0)fetchLeverage();if(!ms.length){if(!loaded){if(quickTries<2){quickTries++;setTimeout(refresh,2000*quickTries);return;}if(!painted)failSoft();}return;}quickTries=0;loaded=true;painted=true;ms.sort((a,b)=>(parseFloat(b['24h_amount'])||0)-(parseFloat(a['24h_amount'])||0));renderTicker(ms);renderStats(ms);}
 refresh();setInterval(refresh,30000);
 
 // The record: open calls, graded this week, the last graded call and the /proof headline, from
