@@ -1,9 +1,10 @@
-# Always revalidate the HTML so a fresh deploy shows on the next load
-# (no-cache = the browser may store it but must revalidate via ETag first).
-# Other assets (images, video, fonts) keep normal caching.
+# HTML routes: always revalidate so fresh deploys show immediately
+# (no-cache = store in cache but must revalidate via ETag/304).
 /
   Cache-Control: no-cache
 /index.html
+  Cache-Control: no-cache
+/*.html
   Cache-Control: no-cache
 /privacy
   Cache-Control: no-cache
@@ -13,3 +14,25 @@
   Cache-Control: no-cache
 /agent-safety
   Cache-Control: no-cache
+
+# Crawler and index files: revalidate frequently
+/robots.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
+/llms.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Static icons and touch assets: 7-day cache
+/favicon.ico
+  Cache-Control: public, max-age=604800
+/favicon-*.png
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+
+# Static media (images, video): 7-day cache
+/nexus.jpg
+  Cache-Control: public, max-age=604800
+/lab-demo.mp4
+  Cache-Control: public, max-age=604800
