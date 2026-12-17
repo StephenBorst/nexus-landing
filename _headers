@@ -30,9 +30,3 @@
   Cache-Control: public, max-age=604800
 /apple-touch-icon.png
   Cache-Control: public, max-age=604800
-
-# Static media (images, video): 7-day cache
-/nexus.jpg
-  Cache-Control: public, max-age=604800
-/lab-demo.mp4
-  Cache-Control: public, max-age=604800
