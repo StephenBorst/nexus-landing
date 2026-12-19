@@ -320,7 +320,7 @@
         <span>Every call scored from public price</span>
         <span class="live-dot" id="rec-live" style="display:none">LIVE</span>
       </div>
-      <a class="rec-head" id="rec-head" href="https://trade.nexustradinglabs.com/proof">
+      <a class="rec-head" id="rec-head" data-cta="record_header" href="https://trade.nexustradinglabs.com/proof">
         <span class="rec-title" id="rec-title"><span class="skel" style="width:220px;height:16px"></span></span>
         <span class="rec-sub" id="rec-sub"></span>
         <span class="rec-paper" id="rec-paper"></span>
@@ -710,5 +710,6 @@ async function loadRecord(){const ctl=new AbortController();const t=setTimeout((
 loadRecord();setInterval(loadRecord,300000);
 </script>
 
+<script src="/funnel.js" defer></script>
 </body>
 </html>
