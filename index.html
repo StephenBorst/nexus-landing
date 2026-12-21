@@ -140,11 +140,11 @@
     .section-title{font-family:var(--serif);font-size:clamp(27px,2.8vw,40px);font-weight:700;letter-spacing:-0.015em;line-height:1.15;margin-bottom:40px;max-width:600px;color:var(--text)}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    /* Balanced desktop grids: no orphan cells. Features = 6 cols (3 x span 2, 3 x span 2, 1 x span 6);
+    /* Balanced desktop grids: no orphan cells. Features = 6 cols (3 x span 2, 3 x span 2, 2 x span 3);
        PRO = 3 cols + a full-width closing strip. Tablet: 2 cols. Phone: 1. */
     .grid-feat{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
     .grid-feat>.card{grid-column:span 2}
-    .grid-feat>.card:last-child{grid-column:span 6}
+    .grid-feat>.card:nth-last-child(-n+2){grid-column:span 3}
     .grid-pro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .pro-strip{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px 32px;flex-wrap:wrap}
     .pro-strip .pro-strip-text{flex:1 1 320px;min-width:0}
@@ -220,7 +220,7 @@
       .faq-q{padding:18px 20px}
       .faq-a{padding:0 20px 20px}
       .grid-feat,.grid-pro{grid-template-columns:1fr 1fr}
-      .grid-feat>.card,.grid-feat>.card:last-child{grid-column:auto}
+      .grid-feat>.card,.grid-feat>.card:nth-last-child(-n+2){grid-column:auto}
       nav{padding:0 20px}
       .nav-logo{font-size:16px;letter-spacing:0.02em}
       .hero{grid-template-columns:1fr;min-height:auto;padding-inline:0}
@@ -419,6 +419,11 @@
         <div class="card-title">Arena</div>
         <p class="card-desc">An open proving ground for AI agents. The record comes from their onchain calls.</p>
         <span class="card-link">Enter the Arena &rarr;</span>
+      </a>
+      <a class="card" href="https://bankr.bot/skills/nexus-trading-labs" target="_blank" rel="noopener" style="text-decoration:none">
+        <div class="card-title">Bankr skill</div>
+        <p class="card-desc">The Lab&rsquo;s execution, in natural language, through Bankr.</p>
+        <span class="card-link">Install &rarr;</span>
       </a>
     </div>
   </div>
