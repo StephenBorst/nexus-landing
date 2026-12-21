@@ -67,7 +67,7 @@
     <li><strong>The entry must trade.</strong> An entry within 0.3% of the market price at publish fills at once. Any other entry fills only when price reaches it. A call that never fills is never graded.</li>
     <li><strong>First touch decides.</strong> Target first = a win, paid in R from the posted levels. Stop first = −1R. Both in the same candle = a loss.</li>
     <li>A stop or target on the wrong side of the entry = not graded.</li>
-    <li>The caller board lists only callers with 5+ graded calls and a net-positive record in R.</li>
+    <li>The caller board lists callers with 5+ graded calls. Losing records stay on the board, same as winning ones.</li>
   </ul>
 
   <h2>Our own signals</h2>
@@ -83,9 +83,9 @@
     <li><strong>Edge</strong>: beats 95% of random entries and repeats on the holdout coins.</li>
     <li><strong>Tradeable</strong>: its exit nets above 0 after fees over 30+ new trades.</li>
     <li><strong>Paper</strong>: a paper agent trades it. 30 paper trades, judged after fees, before any live plan.</li>
-    <li><strong>Retired</strong>: 100+ events with mean R at or below 0, or worse than random. It stays on the record.</li>
   </ul>
-  <p>A signal can also fall back a stage. When it does, its paper agent keeps running, but nothing a higher stage allows is
+  <p>Two different bars, on purpose: Edge at 95% is the scoreboard gate for a signal's event record, while the CLEARED badge at 90% judges its 30 paper trades against 300 matched random entries. Passing one does not pass the other.</p>
+  <p>Nothing retires. A signal that fails stays listed, keeps running in paper, and its record keeps updating. A signal can also fall back a stage. When it does, its paper agent keeps running, but nothing a higher stage allows is
   applied: no live plan can be signed. It moves up again only after it holds the lost stage on two daily reads at least
   7 days apart, with 15 new events since it fell.</p>
 
