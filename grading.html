@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How grading works · Nexus Trading Labs</title>
-  <meta name="description" content="Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.">
+  <title>How we count · Nexus Trading Labs</title>
+  <meta name="description" content="How Nexus keeps its numbers: a permanent trade ledger, every fee and funding payment taken out, and win rates shown beside the win rate needed to break even.">
   <link rel="canonical" href="https://nexustradinglabs.com/grading">
   <meta name="theme-color" content="#0a0a0b">
-  <meta property="og:title" content="How grading works · Nexus Trading Labs">
-  <meta property="og:description" content="Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.">
+  <meta property="og:title" content="How we count · Nexus Trading Labs">
+  <meta property="og:description" content="How Nexus keeps its numbers: a permanent trade ledger, every fee and funding payment taken out, and win rates shown beside the win rate needed to break even.">
   <meta property="og:url" content="https://nexustradinglabs.com/grading">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-19">
+  <meta property="og:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-22">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Nexus Trading Labs — How grading works">
+  <meta property="og:image:alt" content="The Nexus Trading Labs mark and name on black">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How grading works · Nexus Trading Labs">
-  <meta name="twitter:description" content="Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.">
-  <meta name="twitter:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-19">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How grading works", "description": "Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.", "url": "https://nexustradinglabs.com/grading", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com"}}</script>
+  <meta name="twitter:title" content="How we count · Nexus Trading Labs">
+  <meta name="twitter:description" content="How Nexus keeps its numbers: a permanent trade ledger, every fee and funding payment taken out, and win rates shown beside the win rate needed to break even.">
+  <meta name="twitter:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-22">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How we count", "description": "How Nexus keeps its numbers: a permanent trade ledger, every fee and funding payment taken out, and win rates shown beside the win rate needed to break even.", "url": "https://nexustradinglabs.com/grading", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com"}}</script>
   <!-- Plain page on purpose: no scripts, no web fonts, no third-party requests. -->
   <style>
     :root{--bg:#0a0a0b;--border:#232327;--text:#f4f4f5;--fog:#a1a1aa;--muted:#71717a;--brand:#ededf0}
@@ -56,9 +56,34 @@
 <main>
   <a class="home" href="/">&larr; Nexus Trading Labs</a>
 
-  <h1>How grading works</h1>
+  <h1>How we count</h1>
 
-  <p class="lede">Every call and every signal is graded from public price. Nothing is self-reported. Losses stay up.</p>
+  <p class="lede">We run our strategies on paper, in public, all at once. This page is how the numbers on them are made, and how a call you publish is graded.</p>
+
+  <h2>The open lab</h2>
+  <p>Every strategy in the lab trades on paper against today’s market. Its rule is fixed before its first trade. If we change the rule, that is a new strategy and it starts from zero.</p>
+  <p>Nothing is switched off for losing. A strategy that buys dips will lose in a market that only falls. That tells you something about the market, so we leave it up.</p>
+
+  <h2>The ledger</h2>
+  <ul>
+    <li>Every closed trade is kept for good, wins and losses.</li>
+    <li>Entries and exits are checked against the exchange’s public one-minute prices.</li>
+    <li>If a cost can’t be read, that trade is left out of the total and we say how many were. It is never counted as free.</li>
+  </ul>
+
+  <h2>The dollar number</h2>
+  <p>It is the <strong>total across all bots, $100 risked per trade, on paper, after fees and funding</strong>. Risk means the distance from the entry to the stop: a trade that hits its stop loses about $100, plus costs.</p>
+  <p>It is a total, not an average. With hundreds of trades in it, +$400 is a small gain on each one. Two bots often take the same trade, and each one counts.</p>
+
+  <h2>Win rate, and the win rate it needed</h2>
+  <p>A win rate means nothing alone. If your wins are small and your losses are big, you can win 60% of the time and still lose money. So next to each win rate is the break-even rate: how often those same trades had to win to end at zero. Above it, they made money. Below it, they lost.</p>
+
+  <h2>Compared with a coin flip</h2>
+  <p>In a falling market almost any short makes money, and that isn’t skill. So on <a href="https://trade.nexustradinglabs.com/proof">Proof</a> each strategy’s signals are compared with random entries on the same markets and side. That comparison is in R (a multiple of the risk), not dollars. The dollar totals don’t have a coin flip beside them yet.</p>
+
+  <h2>The one gate: real money</h2>
+  <p>Paper is open to every strategy. Real orders, paid data and the word “proven” are not. To get there a strategy needs enough new trades, a profit in both halves of them, better results than 95% of random entries, the same on coins it was never picked on, and a profit after fees. In the app those steps are called Testing, Lead, Edge and Tradeable. Then its first 30 paper trades have to end above zero after fees and funding, and beat at least 90% of 300 random runs. A strategy that slips back loses its place until it earns it again. After all that, a person still has to sign.</p>
+  <p>Each strategy’s first 30 trades are worked out once and never rewritten. <a href="https://trade.nexustradinglabs.com/proof/graveyard">The ones that lost are listed here.</a> They are still running.</p>
 
   <h2>A trader’s call</h2>
   <ul>
@@ -67,34 +92,15 @@
     <li><strong>The entry must trade.</strong> An entry within 0.3% of the market price at publish fills at once. Any other entry fills only when price reaches it. A call that never fills is never graded.</li>
     <li><strong>First touch decides.</strong> Target first = a win, paid in R from the posted levels. Stop first = −1R. Both in the same candle = a loss.</li>
     <li>A stop or target on the wrong side of the entry = not graded.</li>
-    <li>The caller board lists callers with 5+ graded calls. Losing records stay on the board, same as winning ones.</li>
+    <li>The caller board ranks callers with 5+ graded calls and a positive average. A losing call is never removed from its caller’s record.</li>
   </ul>
-
-  <h2>Our own signals</h2>
-  <ul>
-    <li>Each signal is registered with its rule and a date before it is judged. Only events after that date count. A changed rule is a new signal, registered again.</li>
-    <li>Each event is graded in R on one fixed contract: stop at 1.2× the coin’s 4-hour ATR, target at 1.5× the stop, closed after 168 hours if neither is hit.</li>
-    <li>Every signal is tested against random entries on the same market, side and window, and on coins it was never picked on.</li>
-  </ul>
-  <p>The stages, in order:</p>
-  <ul>
-    <li><strong>Testing</strong>: under 30 new events, or no positive mean R yet.</li>
-    <li><strong>Lead</strong>: 30+ new events, mean R above 0, both halves agree.</li>
-    <li><strong>Edge</strong>: beats 95% of random entries and repeats on the holdout coins.</li>
-    <li><strong>Tradeable</strong>: its exit nets above 0 after fees over 30+ new trades.</li>
-    <li><strong>Paper</strong>: a paper agent trades it. 30 paper trades, judged after fees, before any live plan.</li>
-  </ul>
-  <p>Two different bars, on purpose: Edge at 95% is the scoreboard gate for a signal's event record, while the CLEARED badge at 90% judges its 30 paper trades against 300 matched random entries. Passing one does not pass the other.</p>
-  <p>Nothing retires. A signal that fails stays listed, keeps running in paper, and its record keeps updating. A signal can also fall back a stage. When it does, its paper agent keeps running, but nothing a higher stage allows is
-  applied: no live plan can be signed. It moves up again only after it holds the lost stage on two daily reads at least
-  7 days apart, with 15 new events since it fell.</p>
 
   <h2>Check it yourself</h2>
   <ul>
     <li>Every call page can re-run its own grade from the same public candles.</li>
-    <li>The record is hash-chained: each entry carries the hash of the one before, so anyone can recompute it from the public ledger. Posting the hash on-chain is paused.</li>
+    <li>Live agents’ trades sit in a <a href="https://og.nexustradinglabs.com/agents/ledger">hash-chained ledger</a>: each entry carries the hash of the one before, so anyone can recompute it. Posting the hash on-chain is paused.</li>
   </ul>
-  <a class="cta" href="https://trade.nexustradinglabs.com/proof">See the record &rarr;</a>
+  <a class="cta" href="https://trade.nexustradinglabs.com/proof">See the numbers &rarr;</a>
 
   <p class="more">More: <a href="/paper">Paper mode</a> · <a href="/agent-safety">Agent safety</a></p>
   <footer>
