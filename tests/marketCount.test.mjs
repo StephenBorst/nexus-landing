@@ -16,12 +16,12 @@ const CLAIM = /\b(\d{2,3}\+)\s*(?:perp\s+)?(?:markets|perps)\b/gi;
 const plain = (s) => s.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&middot;|&amp;/g, " ").replace(/\s+/g, " ");
 const claimsIn = (s) => [...plain(s).matchAll(CLAIM)].map((m) => m[1]);
 
-test("the hero and the Lab intro both state the pinned count", () => {
+test("the hero states the pinned count; the Lab intro does not repeat it", () => {
   const html = read("index.html");
   const hero = html.match(/<p class="hero-sub">([\s\S]*?)<\/p>/)?.[1] ?? "";
   const lab = html.match(/<p class="lab-intro">([\s\S]*?)<\/p>/)?.[1] ?? "";
   assert.deepEqual(claimsIn(hero), [MARKET_COUNT_CLAIM], "hero-sub");
-  assert.deepEqual(claimsIn(lab), [MARKET_COUNT_CLAIM], "lab-intro");
+  assert.deepEqual(claimsIn(lab), [], "lab-intro");
 });
 
 test("llms.txt states the pinned count", () => {
