@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How grading works — Nexus Trading Labs</title>
-  <meta name="description" content="Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
+  <title>How calls settle — Nexus Trading Labs</title>
+  <meta name="description" content="Every call on Nexus settles from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
   <link rel="canonical" href="https://nexustradinglabs.com/grading">
   <meta name="theme-color" content="#0a0a0b">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta property="og:site_name" content="Nexus Trading Labs">
-  <meta property="og:title" content="How grading works — Nexus Trading Labs">
-  <meta property="og:description" content="Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
+  <meta property="og:title" content="How calls settle — Nexus Trading Labs">
+  <meta property="og:description" content="Every call on Nexus settles from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
   <meta property="og:url" content="https://nexustradinglabs.com/grading">
-  <meta property="og:site_name" content="Nexus Trading Labs">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nexustradinglabs.com/og-v2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Nexus Trading Labs — How grading works">
+  <meta property="og:image:alt" content="Nexus Trading Labs — How calls settle">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@nexustradinglab">
-  <meta name="twitter:title" content="How grading works — Nexus Trading Labs">
-  <meta name="twitter:description" content="Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
+  <meta name="twitter:title" content="How calls settle — Nexus Trading Labs">
+  <meta name="twitter:description" content="Every call on Nexus settles from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
   <meta name="twitter:image" content="https://nexustradinglabs.com/og-v2.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How grading works", "description": "Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.", "url": "https://nexustradinglabs.com/grading", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com/", "sameAs": ["https://x.com/nexustradinglab"]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How calls settle", "description": "Every call on Nexus settles from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.", "url": "https://nexustradinglabs.com/grading", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com/", "sameAs": ["https://x.com/nexustradinglab"]}}</script>
   <!-- Plain page on purpose: no scripts, no web fonts, no third-party requests. -->
   <link rel="stylesheet" href="/obsidian-mercury.css">
   <!-- Favicons: white mark on solid black so it stays visible on white search badges (mirrors nexus#658). -->
@@ -41,18 +40,18 @@
 </header>
 <main>
 
-  <h1>How grading works</h1>
+  <h1>How calls settle</h1>
 
-  <p class="lede">Every call is graded from public price. Every strategy’s paper record is public. Nothing is self-reported. Losses stay up.</p>
+  <p class="lede">Every call settles from public price. Every strategy’s paper record is public. Nothing is self-reported. Losses stay up.</p>
 
   <h2>A trader’s call</h2>
   <ul>
     <li>A call is an entry, a stop and a target, published to the feed. Once published it is permanent: the levels can’t be edited and the call can’t be deleted.</li>
-    <li>It is graded on public Orderly candles. Calls published from November 13, 2026 are graded on 1-minute candles. Earlier calls, on 1-hour candles.</li>
-    <li><strong>The entry must trade.</strong> An entry within 0.3% of the market price at publish fills at once. Any other entry fills only when price reaches it. A call that never fills is never graded.</li>
+    <li>It settles on public Orderly candles. Calls published from November 13, 2026 settle on 1-minute candles. Earlier calls, on 1-hour candles.</li>
+    <li><strong>The entry must trade.</strong> An entry within 0.3% of the market price at publish fills at once. Any other entry fills only when price reaches it. A call that never fills never settles.</li>
     <li><strong>First touch decides.</strong> Target first = a win, paid in R from the posted levels. Stop first = −1R. Both in the same candle = a loss.</li>
-    <li>A stop or target on the wrong side of the entry = not graded.</li>
-    <li>The caller board ranks callers with 5+ graded calls and a positive average R. Losing calls stay public either way.</li>
+    <li>A stop or target on the wrong side of the entry = invalid (not counted).</li>
+    <li>The caller board ranks callers with 5+ closed calls and a positive average R. Losing calls stay public either way.</li>
   </ul>
 
   <h2>Our own strategies</h2>
@@ -64,11 +63,11 @@
     <li>Almost all use one fixed exit: stop at 1.2× the coin’s 4-hour ATR, target at 1.5× the stop, closed after 168 hours if neither is hit. A strategy with its own exit has it fixed before it starts.</li>
     <li>Each is also compared with random entries on the same market, side and window. The number shown is the share of random runs it beat.</li>
   </ul>
-  <p>There are no stages, badges or passing grades. A strategy is running or stopped, and live or not. The losing ones stay up.</p>
+  <p>There are no stages, badges or passing bars. A strategy is running or stopped, and live or not. The losing ones stay up.</p>
 
   <h2>Check it yourself</h2>
   <ul>
-    <li>Every call page can re-run its own grade from the same public candles.</li>
+    <li>Every call page can re-run its own check from the same public candles.</li>
     <li>The record is hash-chained: each entry carries the hash of the one before, so anyone can recompute it from the public ledger. The hash is not posted on-chain.</li>
   </ul>
   <a class="cta nx-pill-silver" href="https://trade.nexustradinglabs.com/proof">See the record &rarr;</a>
