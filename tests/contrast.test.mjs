@@ -69,3 +69,10 @@ test("obsidian mercury pill text clears 4.5:1 contrast on both --bg and --bg2", 
     assert.ok(cr >= 4.5, `pill text on ${bg}: ${cr.toFixed(2)}`);
   }
 });
+
+test("text, fog and muted clear 4.5:1 on the brightest part of an obsidian card", () => {
+  assert.match(sharedCss, /\.card\.nx-obsidian\{\s*background:linear-gradient\(180deg,rgba\(255,255,255,0\.04\),rgba\(255,255,255,0\) 38%\),linear-gradient\(180deg,rgba\(0,0,0,0\.22\),rgba\(0,0,0,0\.22\)\),var\(--bg2\)/);
+  const card = [1, 3, 5].map((i) => parseInt(token("bg2").slice(i, i + 2), 16) * 0.78 * 0.96 + 255 * 0.04);
+  const hex = `#${card.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  for (const t of ["text", "fog", "muted"]) assert.ok(ratio(token(t), hex) >= 4.5, `${t} on ${hex}: ${ratio(token(t), hex).toFixed(2)}`);
+});
