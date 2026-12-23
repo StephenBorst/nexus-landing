@@ -19,90 +19,106 @@
   <meta name="twitter:title" content="Nexus Trading Labs"/>
   <meta name="twitter:description" content="Plan the trade. Run it yourself or hand it to an agent. Graded from public price. Never self-reported. Your keys stay yours."/>
   <meta name="twitter:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-23"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     /* Design tokens — mirrors the app's tokens.ts discipline: ONE rationed bright
        accent (CTAs + live data only), a dim accent for repeated decoration, and a
-       text hierarchy (text > fog > muted) so structure recedes and signal pops. */
-    :root{--bg:#0a0a0b;--bg2:#141416;--border:#232327;--border-strong:#33333a;--accent:#ededf0;--accent-dim:#52525b;--text:#f4f4f5;--fog:#a1a1aa;--muted:#71717a;--red:#f7525f;--green:#3ecf8e;--brand:#ededf0;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Manrope',system-ui,-apple-system,sans-serif;--serif:'Libre Baskerville',Georgia,'Times New Roman',serif}
+       text hierarchy (text > fog > muted) so structure recedes and signal pops.
+       --muted is the dimmest colour TEXT may wear: 4.5:1 or better on --bg and --bg2 (tests/contrast.test.mjs).
+       --accent-dim is for rules and dots only, never text. */
+    :root{--bg:#0a0a0b;--bg2:#141416;--border:#232327;--border-strong:#33333a;--accent:#ededf0;--accent-dim:#52525b;--text:#f4f4f5;--fog:#a1a1aa;--muted:#868690;--red:#f7525f;--green:#3ecf8e;--brand:#ededf0;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Manrope',system-ui,-apple-system,sans-serif;--serif:'Libre Baskerville',Georgia,'Times New Roman',serif}
     html{scroll-behavior:smooth;overflow-x:hidden}
-    body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;max-width:100vw}
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:20px;padding:0 48px;height:60px;border-bottom:1px solid var(--border);background:rgba(8,10,14,0.9);backdrop-filter:blur(12px)}
+    body{background:var(--bg);color:var(--text);font-family:var(--mono);line-height:1.3;overflow-x:hidden;max-width:100vw}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:20px;padding:0 max(48px,calc((100% - 1080px) / 2));height:60px;border-bottom:1px solid var(--border);background:rgba(8,10,14,0.9);backdrop-filter:blur(12px)}
     .nav-logo img{width:26px;height:32px;display:block}
-    .nav-logo{display:flex;align-items:center;justify-self:start;flex-shrink:0;white-space:nowrap;font-family:var(--sans);font-weight:800;font-size:20px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);text-decoration:none}
+    .nav-logo{display:flex;align-items:center;min-width:44px;min-height:44px;justify-self:start;flex-shrink:0;white-space:nowrap;font-family:var(--sans);font-weight:800;font-size:20px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);text-decoration:none}
     .nav-links{display:flex;gap:28px;list-style:none;flex-wrap:nowrap}
-    .nav-links a{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fog);text-decoration:none;transition:color 0.2s}
+    .nav-links a{display:flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fog);text-decoration:none;transition:color 0.2s}
     .nav-links a:hover{color:var(--text)}
-    .nav-cta{justify-self:end;flex-shrink:0;white-space:nowrap;background:var(--accent);color:#0a0a0b;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0.02em;padding:9px 18px;border:none;border-radius:7px;cursor:pointer;text-decoration:none;transition:all 0.2s}
+    .nav-cta{position:relative;justify-self:end;flex-shrink:0;white-space:nowrap;background:var(--accent);color:#0a0a0b;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0.02em;padding:9px 18px;border:none;border-radius:7px;cursor:pointer;text-decoration:none;transition:all 0.2s}
     @media(max-width:1200px){.nav-links{gap:16px}.nav-links a{font-size:11px}}
     @media(max-width:1060px){nav{padding:0 28px}.nav-links{gap:11px}.nav-links a{font-size:10px;letter-spacing:0.06em}.nav-logo{font-size:17px}}
     @media(max-width:900px){nav{display:flex;justify-content:space-between}.nav-links{display:none}}
     .nav-cta:hover{background:#ffffff}
+    /* Small controls keep their drawn size; the tap area grows to 44px. */
+    .nav-cta::after{content:'';position:absolute;inset:-5px 0}
     .ticker{position:relative;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--border);height:36px;margin-top:60px;display:flex;align-items:center}
     .ticker-track{display:flex;animation:ticker 140s linear infinite;white-space:nowrap}
     .ticker-item{display:flex;align-items:center;gap:8px;padding:0 24px;font-size:11px;border-right:1px solid var(--border)}
     .ticker-logo{width:18px;height:18px;border-radius:50%;flex-shrink:0;object-fit:cover}
     .ticker-item .sym{color:var(--text);font-weight:500}
-    .ticker-item .price{color:var(--muted)}
+    .ticker-item .price{color:var(--muted);min-width:7ch}
+    .ticker-item .chg{min-width:6ch}
     .up{color:var(--green)}
     .dn{color:var(--red)}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker{overflow-x:auto;scrollbar-width:none}.ticker-track,.live-dot::before{animation:none}}
     @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .hero{min-height:clamp(500px,calc(100vh - 280px),600px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-inline:max(80px,calc((100% - 1180px) / 2));position:relative}
+    .hero{min-height:clamp(460px,calc(100vh - 320px),540px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-inline:max(80px,calc((100% - 1080px) / 2));position:relative}
     .hero::before{display:none}
-    .hero-left{padding:56px 48px 56px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
-    .hero-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;white-space:nowrap}
-    h1{font-family:var(--serif);font-size:clamp(40px,4.6vw,62px);font-weight:700;line-height:1.08;letter-spacing:-0.015em;margin-bottom:24px;color:var(--text)}
+    .hero-left{padding:48px 48px 48px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+    .hero-label{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+    h1{font-family:var(--serif);font-size:clamp(40px,4.6vw,62px);font-weight:700;line-height:1.08;letter-spacing:-0.015em;margin-bottom:20px;color:var(--text)}
     h1 em{font-style:italic;color:var(--text)}
-    .hero-sub{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--fog);max-width:440px;margin-bottom:48px}
+    .hero-sub{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--fog);max-width:440px;margin-bottom:32px}
     .hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-    .btn-primary{background:var(--accent);color:#0a0a0b;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:0.02em;padding:14px 30px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s}
+    .btn-primary{background:var(--accent);color:#0a0a0b;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:0.02em;padding:12px 30px;min-height:46px;border:none;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:all 0.2s}
     .btn-primary:hover{background:#ffffff;box-shadow:0 8px 30px rgba(0,0,0,0.4)}
-    .btn-secondary{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    .btn-secondary{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
     .btn-secondary:hover{color:var(--text)}
-    .hero-right{display:flex;align-items:center;justify-content:flex-end;padding:56px 0 56px 48px;position:relative;z-index:2}
+    .hero-right{display:flex;align-items:center;justify-content:flex-end;padding:48px 0 48px 48px;position:relative;z-index:2}
     .stats-panel{width:100%;max-width:420px;border:1px solid var(--border);background:transparent;position:relative;border-radius:12px}
-    .stats-panel::before{content:'The record';position:absolute;top:-11px;left:18px;background:var(--bg);padding:0 10px;font-size:11px;letter-spacing:0.02em;color:var(--fog);font-family:var(--sans);font-weight:600}
-    .stats-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
-    .stats-header span:first-child{font-size:11px;letter-spacing:0.1em;color:var(--muted)}
-    .live-dot{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--green)}
-    .live-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+    .stats-header{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;padding:14px 20px 12px;border-bottom:1px solid var(--border)}
+    .rec-name{font-family:var(--sans);font-size:14px;font-weight:700;line-height:18px;color:var(--text)}
+    .rec-rule{grid-column:1/-1;font-size:11px;line-height:16px;color:var(--muted)}
+    .live-dot{font-size:10px;color:var(--green)}
+    .live-dot::before{content:'';display:inline-block;vertical-align:1px;margin-right:6px;width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
     .stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-    .stat-cell{padding:24px 20px;border-right:1px solid var(--border)}
+    .stat-cell{padding:16px 20px;border-right:1px solid var(--border)}
     .stat-cell:last-child{border-right:none}
     @media(max-width:540px){.stats-grid{grid-template-columns:1fr 1fr}.stat-cell{border-bottom:1px solid var(--border)}.stat-cell:nth-child(even){border-right:none}.stat-cell:last-child{border-bottom:none}}
-    .stat-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-    .stat-value{font-family:var(--sans);font-size:26px;font-weight:700;color:var(--text)}
+    .stat-label{font-size:11px;line-height:14px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .stat-value{font-family:var(--sans);font-size:26px;line-height:32px;min-height:32px;font-weight:700;color:var(--text)}
     .stat-value span{font-size:13px;color:var(--accent);font-family:var(--mono);font-weight:400}
     .stats-markets{border-top:1px solid var(--border)}
-    .rec-head{display:block;padding:18px 20px 16px;border-bottom:1px solid var(--border);text-decoration:none}
-    .rec-title{display:block;font-family:var(--serif);font-size:18px;line-height:1.35;color:var(--text)}
-    .rec-sub{display:block;margin-top:6px;font-size:11px;color:var(--fog)}
-    .rec-paper{display:block;margin-top:8px;font-size:12px;color:var(--text)}
+    /* One 44px line while there is no headline; grows only when a read clears and there is something to say. */
+    .rec-head{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-bottom:1px solid var(--border);text-decoration:none}
+    .rec-title{font-family:var(--serif);font-size:18px;line-height:1.35;color:var(--text)}
+    .rec-title:empty{display:none}
+    .rec-sub{font-size:11px;line-height:16px;color:var(--fog)}
+    .rec-paper{font-size:12px;line-height:16px;color:var(--text)}
     .rec-paper:empty{display:none}
     #record .stats-grid{grid-template-columns:1fr 1fr}
     #record .stat-cell{border-bottom:none}
     #record .stat-cell:nth-child(2){border-right:none}
-    #record .stat-label{white-space:nowrap}
-    .rec-cellsub{margin-top:6px;font-size:11px;color:var(--fog)}
-    .rec-tag{font-size:9px;letter-spacing:0.1em;color:var(--fog);border:1px solid var(--border-strong);border-radius:3px;padding:0 4px;margin-left:6px}
-    .rec-last{grid-template-columns:1fr auto;row-gap:4px}
-    .rec-last .market-name{grid-column:1/-1;font-size:10px;letter-spacing:0.08em;text-transform:uppercase}
-    .rec-last a{color:var(--fog);text-decoration:none;font-size:11px}
+    #record .stat-label,#record .stat-value{white-space:nowrap}
+    .rec-cellsub{margin-top:4px;min-height:16px;font-size:11px;line-height:16px;color:var(--fog)}
+    #record .rec-last{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;align-content:center;min-height:64px;padding:12px 20px}
+    .rec-by{grid-column:1/-1;display:flex;align-items:baseline;min-width:0;white-space:nowrap;font-size:10px;line-height:16px;letter-spacing:0.04em;color:var(--muted)}
+    .rec-when{flex-shrink:0;white-space:pre;text-transform:uppercase}
+    .rec-who{min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--fog)}
+    .rec-tag{flex-shrink:0;font-size:9px;line-height:12px;letter-spacing:0.06em;color:var(--fog);border:1px solid var(--border-strong);border-radius:3px;padding:0 4px;margin-left:6px}
+    .rec-last a{position:relative;color:var(--fog);text-decoration:none;font-size:11px;line-height:20px}
+    .rec-last a::after{content:'';position:absolute;inset:-12px -12px}
     .rec-last a:hover,.rec-foot a:hover{color:var(--text)}
-    .rec-what{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-    .rec-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)}
+    .rec-what{line-height:20px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .rec-foot{padding:12px 20px 0;border-top:1px solid var(--border);font-size:10px;line-height:15px;color:var(--muted)}
+    #mk-line{display:block}
     .rec-foot b{font-weight:400;color:var(--fog)}
     .rec-foot b span{font-size:inherit;color:inherit}
-    .rec-foot a{color:var(--fog);text-decoration:none;letter-spacing:0.06em}
-    .rec-links{display:flex;gap:16px;flex-wrap:wrap}
+    .rec-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--fog);text-decoration:none;font-size:11px}
+    .rec-links{display:flex;justify-content:space-between;gap:16px}
     .skel{display:inline-block;height:11px;border-radius:3px;background:linear-gradient(90deg,#17171a 25%,#242428 50%,#17171a 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
     @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
     /* First-paint placeholders: shimmer blocks sized like the real content, so nothing shifts when numbers land */
     .ticker-track.is-skel{animation:none}
     .ticker-item .skel{height:10px}
-    .mk-loading b{display:inline-block;min-width:3.4ch;height:9px;vertical-align:baseline;border-radius:3px;color:transparent;overflow:hidden;background:linear-gradient(90deg,#17171a 25%,#242428 50%,#17171a 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
+    .stat-value .skel,.rec-last>.skel{vertical-align:middle;align-self:center}
+    .mk-loading #stat-mkts{min-width:4ch}
+    .mk-loading b{display:inline-block;min-width:6ch;height:9px;line-height:9px;vertical-align:baseline;border-radius:3px;color:transparent;overflow:hidden;background:linear-gradient(90deg,#17171a 25%,#242428 50%,#17171a 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
     @media(prefers-reduced-motion:reduce){.skel,.mk-loading b{animation:none}}
     /* Scroll-reveal — subtle fade + rise as sections enter view */
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -133,12 +149,11 @@
     .market-row:last-child{border-bottom:none}
     .market-name{color:var(--text);font-weight:500}
     .market-lev{font-size:10px;color:var(--accent-dim);background:rgba(255,255,255,0.08);padding:2px 6px}
-    .section{padding:84px 80px}
-    @media(min-width:901px){#process{padding-top:68px}}
+    .section{padding:72px 80px}
     .section-alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .section-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent-dim);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+    .section-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:12px}
     .section-label::after{content:'';width:60px;height:1px;background:var(--accent-dim)}
-    .section-title{font-family:var(--serif);font-size:clamp(27px,2.8vw,40px);font-weight:700;letter-spacing:-0.015em;line-height:1.15;margin-bottom:40px;max-width:600px;color:var(--text)}
+    .section-title{font-family:var(--serif);font-size:clamp(27px,2.8vw,40px);font-weight:700;letter-spacing:-0.015em;line-height:1.15;margin-bottom:28px;max-width:600px;color:var(--text)}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     /* Balanced desktop grids: no orphan cells. Features = 6 cols (3 x span 2, 3 x span 2, 2 x span 3);
@@ -151,13 +166,13 @@
     .pro-strip .pro-strip-text{flex:1 1 320px;min-width:0}
     .pro-strip .hero-actions{flex-wrap:wrap}
     .proof-actions{margin-bottom:0}
-    .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:34px 30px;position:relative;transition:border-color 0.2s,transform 0.2s}
+    .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:28px;position:relative;transition:border-color 0.2s,transform 0.2s}
     .card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
     .card-icon{display:flex;align-items:center;margin-bottom:20px;font-size:22px;color:var(--fog)}
     .card-tag{position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-dim);border:1px solid var(--border);padding:3px 8px}
-    .card-title{font-family:var(--sans);font-size:18px;font-weight:700;margin-bottom:12px;color:var(--text)}
+    .card-title{font-family:var(--sans);font-size:18px;font-weight:700;margin-bottom:10px;color:var(--text)}
     .card-desc{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--fog)}
-    .card-link{display:inline-block;margin-top:20px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+    .card-link{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 -14px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);text-decoration:none}
     .card-link:hover{color:#ffffff}
     .card-num{font-family:var(--sans);font-size:40px;font-weight:800;color:var(--accent-dim);margin-bottom:12px}
     .markets-strip{padding:0 80px 100px}
@@ -176,27 +191,27 @@
     .cta-title{font-family:var(--serif);font-size:clamp(24px,2.5vw,36px);font-weight:700;letter-spacing:-0.015em;line-height:1.15;margin-bottom:14px;color:var(--text)}
     .cta-sub{font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.6}
     .center{text-align:center;margin-top:40px}
-    footer{border-top:1px solid var(--border);padding:64px 80px 36px}
+    footer{border-top:1px solid var(--border);padding:56px max(80px,calc((100% - 1080px) / 2)) 32px}
     .footer-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:40px}
     .footer-brand{max-width:300px}
     .footer-logo{font-family:var(--sans);font-weight:800;font-size:16px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text);margin-bottom:12px}
-    .footer-tag{font-family:var(--sans);font-size:12px;line-height:1.65;color:var(--muted);margin-bottom:22px}
-    .footer-socials{display:flex;gap:16px;align-items:center}
-    .footer-socials a{color:var(--fog);transition:color .2s;text-decoration:none;display:inline-flex;align-items:center}
+    .footer-tag{font-family:var(--sans);font-size:12px;line-height:1.65;color:var(--muted);margin-bottom:8px}
+    .footer-socials{display:flex;align-items:center;margin-left:-12px}
+    .footer-socials a{color:var(--fog);transition:color .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
     .footer-socials a:hover{color:var(--text)}
     .footer-socials svg{width:20px;height:20px;fill:currentColor}
-    .footer-col h4{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-dim);margin-bottom:18px;font-weight:400}
-    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-    .footer-col a{font-family:var(--sans);font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+    .footer-col h4{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:400}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column}
+    .footer-col a{display:flex;align-items:center;min-height:30px;font-family:var(--sans);font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
     .footer-col a:hover{color:var(--text)}
-    .footer-bottom{border-top:1px solid var(--border);margin-top:48px;padding-top:28px;text-align:center}
+    .footer-bottom{border-top:1px solid var(--border);margin-top:36px;padding-top:24px;text-align:center}
     .footer-bottom .fb-copy{font-family:var(--sans);font-size:12px;color:var(--fog);margin-bottom:8px}
     .footer-bottom .fb-copy a{color:var(--fog);text-decoration:none}
     .footer-bottom .fb-copy a:hover{color:var(--text)}
     .footer-bottom .fb-disc{font-family:var(--sans);font-size:11px;color:var(--muted);line-height:1.7;max-width:760px;margin:0 auto}
     .footer-bottom .fb-stack{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;color:var(--muted);line-height:1.7;margin-bottom:14px}
     /* THE LAB — section intro text */
-    .lab-intro{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--fog);max-width:660px;margin-bottom:40px}
+    .lab-intro{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--fog);max-width:660px;margin-bottom:32px}
     /* Trust callout strip */
     .trust-callout{display:flex;align-items:flex-start;gap:14px;border:1px solid var(--border);border-left:2px solid var(--brand);background:var(--bg2);border-radius:6px;padding:18px 24px;margin-bottom:32px;font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted)}
     .trust-callout .trust-icon{color:var(--brand);font-size:16px;flex-shrink:0;margin-top:1px}
@@ -240,26 +255,36 @@
       .footer-brand{grid-column:1 / -1;max-width:100%}
     }
     @media(max-width:640px){
-      .section,.section-alt{padding:44px 20px}
-      .section-title{margin-bottom:26px}
-      .lab-intro{margin-bottom:26px;font-size:14px}
+      .section,.section-alt{padding:40px 20px}
+      .section-title{margin-bottom:20px}
+      .lab-intro{margin-bottom:22px;font-size:14px}
       .grid3,.grid2,.grid-feat,.grid-pro{gap:10px}
       .grid-feat,.grid-pro{grid-template-columns:1fr}
       .pro-strip{grid-column:auto}
       .card{padding:22px 20px}
       .card-num{font-size:32px;margin-bottom:8px}
       .card-icon{margin-bottom:14px}
-      .card-link{margin-top:14px;padding:10px 0}
-      .btn-secondary{display:inline-flex;align-items:center;min-height:44px}
-      .btn-primary{padding:14px 24px}
-      .hero-left{padding:44px 20px 28px}
-      .hero-right{padding:0 20px 44px}
-      .hero-sub{margin-bottom:32px}
+      .card-link{margin:2px 0 -14px}
+      .btn-primary{padding:12px 24px}
+      .hero-left{padding:32px 20px 24px}
+      .hero-right{padding:0 20px 40px}
+      .hero-label{font-size:10px;margin-bottom:16px}
+      h1{margin-bottom:14px}
+      .hero-sub{margin-bottom:20px}
+      .stats-header{padding:12px 16px 10px}
+      .rec-head{padding:10px 16px}
+      .stat-cell{padding:14px 8px 14px 16px}
+      #record .rec-last{padding:10px 16px}
+      .rec-foot{padding:10px 16px 0}
+      #mk-line{min-height:30px}
+      .footer-col a{min-height:36px}
+      .footer-bottom{margin-top:28px;padding-top:20px}
       .trust-callout{padding:16px 18px;margin-bottom:24px}
       .faq-q{font-size:15px;padding:16px 16px;min-height:56px}
       .faq-a{padding:0 16px 18px}
-      footer{padding:40px 20px 24px}
+      footer{padding:36px 20px 24px}
     }
+    @media(max-width:340px){.rec-cellsub{min-height:32px}}
     /* Centered content column — matches the Lab's width so sections aren't full-bleed */
     .container{max-width:1080px;margin:0 auto;width:100%}
   </style>
@@ -317,12 +342,13 @@
   <div class="hero-right">
     <div class="stats-panel" id="record">
       <div class="stats-header">
-        <span>Every call scored from public price</span>
-        <span class="live-dot" id="rec-live" style="display:none">LIVE</span>
+        <span class="rec-name">The record</span>
+        <span class="live-dot" id="rec-live" style="visibility:hidden">LIVE</span>
+        <span class="rec-rule">Every call scored from public price</span>
       </div>
       <a class="rec-head" id="rec-head" href="https://trade.nexustradinglabs.com/proof">
-        <span class="rec-title" id="rec-title"><span class="skel" style="width:220px;height:16px"></span></span>
-        <span class="rec-sub" id="rec-sub"></span>
+        <span class="rec-title" id="rec-title"></span>
+        <span class="rec-sub" id="rec-sub">People and strategies, counted apart.</span>
         <span class="rec-paper" id="rec-paper"></span>
       </a>
       <div class="stats-grid">
@@ -338,11 +364,11 @@
         </div>
       </div>
       <div class="stats-markets">
-        <div class="market-row rec-last" id="rec-last"><span class="market-name" style="color:var(--muted)">Last graded</span><span class="skel" style="width:140px"></span></div>
+        <div class="market-row rec-last" id="rec-last"><span class="rec-by"><span class="rec-when">Last graded</span></span><span class="skel" style="width:140px"></span></div>
       </div>
       <div class="rec-foot">
-        <span id="mk-line" class="mk-loading"><b id="stat-mkts">&mdash;</b> markets &middot; 24h volume <b id="stat-vol">&mdash;</b> &middot; OI <b id="stat-oi">&mdash;</b> on Orderly</span>
-        <span class="rec-links"><a id="rec-share" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Share on &#120143;</a><a href="https://trade.nexustradinglabs.com/proof">See the record &rarr;</a></span>
+        <span id="mk-line" class="mk-loading"><b id="stat-mkts">&mdash;</b> markets &middot; 24h volume <b id="stat-vol">&mdash;</b> &middot; OI <b id="stat-oi">&mdash;</b> on&nbsp;Orderly</span>
+        <span class="rec-links"><a id="rec-share" href="#" target="_blank" rel="noopener noreferrer" style="visibility:hidden">Share on &#120143;</a><a href="https://trade.nexustradinglabs.com/proof">See the record &rarr;</a></span>
       </div>
     </div>
   </div>
@@ -431,23 +457,23 @@
       </p>
       <div class="grid3" style="gap:12px;margin-bottom:24px">
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 14px;box-sizing:border-box">
-          <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--accent-dim);margin-bottom:6px">1</div>
+          <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--muted);margin-bottom:6px">1</div>
           <div style="font-family:var(--sans);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Paste an X post</div>
           <div style="font-family:var(--sans);font-size:12px;line-height:1.55;color:var(--muted)">Paste a link to any X post. We read the setup, and the grade starts when you post it on Nexus, not at the X post&rsquo;s time.</div>
         </div>
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 14px;box-sizing:border-box">
-          <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--accent-dim);margin-bottom:6px">2</div>
+          <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--muted);margin-bottom:6px">2</div>
           <div style="font-family:var(--sans);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Claim your handle</div>
           <div style="font-family:var(--sans);font-size:12px;line-height:1.55;color:var(--muted)">Prove the X account is yours with a short code in your bio or a post. Your own verified calls become your record.</div>
         </div>
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 14px;box-sizing:border-box">
-          <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--accent-dim);margin-bottom:6px">3</div>
+          <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--muted);margin-bottom:6px">3</div>
           <div style="font-family:var(--sans);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Check the leaderboard</div>
           <div style="font-family:var(--sans);font-size:12px;line-height:1.55;color:var(--muted)">Verified authors are ranked on their own closed calls, with win rate and results shown. Verified means the account is yours, not that the calls are good.</div>
         </div>
       </div>
       <div class="hero-actions" style="margin-bottom:0">
-        <a href="https://trade.nexustradinglabs.com/feed?board=x" class="btn-primary" style="padding:12px 22px;font-size:12px">View the Verified X leaderboard &rarr;</a>
+        <a href="https://trade.nexustradinglabs.com/feed?board=x" class="btn-primary" style="padding:12px 22px;font-size:12px;min-height:44px">View the Verified X leaderboard &rarr;</a>
       </div>
     </div>
     <div class="trust-callout" style="border-left-color:var(--green);max-width:820px;margin:36px 0 0">
@@ -590,7 +616,7 @@
     <div class="footer-col">
       <h4>Legal</h4>
       <ul>
-        <li><a href="https://orderly.network/docs/introduction/terms-of-service" target="_blank" rel="noopener">Orderly Terms of Service &#8599;</a></li>
+        <li><a href="https://orderly.network/docs/introduction/terms-of-service" target="_blank" rel="noopener">Orderly Terms of Service&nbsp;&#8599;</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
       </ul>
     </div>
@@ -606,6 +632,7 @@
 <script>
 // Live Orderly market data via the public proxy worker — 24h volume, open interest,
 // market count, top markets, and the ticker. Real numbers; fail-soft to skeletons.
+const esc=(v)=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PROXY='https://orderly-proxy.stephenpatrick24.workers.dev';
 function fmtPct(n){if(n===null||n===undefined)return'&mdash;';return(n>=0?'+':'')+n.toFixed(2)+'%';}
 function fmtPrice(n){n=parseFloat(n);if(!n)return'&mdash;';if(n>=1000)return'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});if(n>=1)return'$'+n.toFixed(2);return'$'+n.toPrecision(4);}
@@ -628,7 +655,13 @@ function setStale(on){['ticker-track','mk-line'].forEach(id=>{const e=document.g
    (same rule as the app's bareTicker), and list each base once: the market with the most volume wins. */
 function bareBase(sym){const m=/^PERP_([^_]+)_USDC(?:_.*)?$/.exec(String(sym||''));return(m?m[1]:String(sym||'').replace('PERP_','').replace('_USDC','')).toUpperCase();}
 function uniqueByBase(ms){const seen=new Set();return ms.filter(m=>{const b=bareBase(m.symbol);if(seen.has(b))return false;seen.add(b);return true;});}
-function renderTicker(ms){const el=document.getElementById('ticker-track');if(!el||!ms.length)return;el.style.animation='';el.classList.remove('is-skel');el.removeAttribute('aria-busy');const items=uniqueByBase(ms).slice(0,20).map(m=>{const base=bareBase(m.symbol);const sym=base+'/USDC';const chg=calcChange(m);return`<div class="ticker-item"><img class="ticker-logo" src="https://oss.orderly.network/static/symbol_logo/${base}.png" alt="" loading="lazy" onerror="this.style.display='none'"><span class="sym">${sym}</span><span class="price">${fmtPrice(m.mark_price)}</span><span class="${chg>=0?'up':'dn'}">${fmtPct(chg)}</span></div>`;}).join('');el.innerHTML=items+items;}
+/* Same markets as last time = update the numbers in place, in the order on screen, so the strip never jumps under a reader. */
+let tickerBases=[];
+function renderTicker(ms){const el=document.getElementById('ticker-track');if(!el||!ms.length)return;
+  const list=uniqueByBase(ms).slice(0,20);const by=new Map(list.map(m=>[bareBase(m.symbol),m]));
+  if(tickerBases.length===by.size&&tickerBases.every(b=>by.has(b))){el.querySelectorAll('.ticker-item').forEach(it=>{const m=by.get(it.dataset.base);if(!m)return;const chg=calcChange(m);it.querySelector('.price').innerHTML=fmtPrice(m.mark_price);const c=it.querySelector('.chg');c.className='chg '+(chg>=0?'up':'dn');c.innerHTML=fmtPct(chg);});return;}
+  tickerBases=[...by.keys()];el.style.animation='';el.classList.remove('is-skel');el.removeAttribute('aria-busy');
+  const items=list.map(m=>{const base=bareBase(m.symbol);const chg=calcChange(m);return`<div class="ticker-item" data-base="${esc(base)}"><img class="ticker-logo" src="https://oss.orderly.network/static/symbol_logo/${encodeURIComponent(base)}.png" width="18" height="18" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="sym">${esc(base)}/USDC</span><span class="price">${fmtPrice(m.mark_price)}</span><span class="chg ${chg>=0?'up':'dn'}">${fmtPct(chg)}</span></div>`;}).join('');el.innerHTML=items+items;}
 function paintStats(n,vol,oi){const v=document.getElementById('stat-vol'),o=document.getElementById('stat-oi'),mk=document.getElementById('stat-mkts'),ln=document.getElementById('mk-line');if(ln)ln.classList.remove('mk-loading');if(v)v.innerHTML=fmtM(vol);if(o)o.innerHTML=fmtM(oi);if(mk)mk.innerHTML=(Math.floor(n/10)*10)+'<span>+</span>';}
 function renderStats(ms){const vol=ms.reduce((s,m)=>s+(parseFloat(m['24h_amount'])||0),0);const oi=ms.reduce((s,m)=>s+(parseFloat(m.open_interest)||0)*(parseFloat(m.mark_price)||0),0) /* open_interest is contracts; USD OI = contracts x mark, matching Markets */;paintStats(ms.length,vol,oi);setStale(false);writeCache(ms,vol,oi);}
 /* Repeat visit: draw the last live reading now (marked data-stale), then the fetch below replaces it. */
@@ -651,16 +684,15 @@ refresh();setInterval(refresh,30000);
 // without the `engines` block is the old shape (bots mixed into the top-level numbers): no claim either.
 const PULSE='https://og.nexustradinglabs.com/calls/pulse';
 const APP='https://trade.nexustradinglabs.com';
-const esc=(v)=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function agoShort(at){const ms=Math.max(0,Date.now()-Number(at));if(ms<3600000)return Math.max(1,Math.floor(ms/60000))+'m';if(ms<172800000)return Math.floor(ms/3600000)+'h';return Math.floor(ms/86400000)+'d';}
 function setText(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
 function gradedText(b){return b.gradedWeek===0&&b.last&&b.last.at>0?'last graded '+agoShort(b.last.at)+' ago':b.gradedWeek+' graded this week';}
 const validBlock=(b)=>!!b&&Number.isFinite(b.open)&&Number.isFinite(b.gradedWeek);
 function renderRecord(p){
   const ok=p&&p.ok&&validBlock(p)&&validBlock(p.engines);
-  const live=document.getElementById('rec-live');if(live)live.style.display=ok?'':'none';
-  if(!ok){setText('rec-title','The public record.');setText('rec-sub','Live counts are unavailable right now.');['rec-people-open','rec-engines-open'].forEach(id=>setText(id,'—'));['rec-people-graded','rec-engines-graded'].forEach(id=>setText(id,''));
-    const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="market-name" style="color:var(--muted)">Record unavailable right now.</span>';return;}
+  const live=document.getElementById('rec-live');if(live)live.style.visibility=ok?'':'hidden';
+  if(!ok){setText('rec-title','');setText('rec-paper','');setText('rec-sub','Live counts are unavailable right now.');['rec-people-open','rec-engines-open'].forEach(id=>setText(id,'—'));['rec-people-graded','rec-engines-graded'].forEach(id=>setText(id,''));
+    const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="rec-by">Record unavailable right now.</span>';return;}
   const h=p.headline;setText('rec-title',h&&h.title?h.title:'');setText('rec-sub',h&&h.sub?h.sub:'People and strategies, counted apart.');
   // A cleared read's paper progress (pulse `signals`): a trade count against the 30-trade gate, never a paper P&L.
   // Only a read the headline names (h.axes): `signals` also lists Paper reads that didn't clear (the app's
@@ -672,17 +704,17 @@ function renderRecord(p){
   // the same counts as this panel). Dated so X never shows an older day's card. Only once the pulse read.
   const sh=document.getElementById('rec-share');
   if(sh){const day=new Date().toISOString().slice(0,10);const url='https://og.nexustradinglabs.com/share/record?v='+day;
-    sh.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('The record. Every call graded from public price. Losses stay up.')+'&url='+encodeURIComponent(url);sh.style.display='';}
+    sh.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('The record. Every call graded from public price. Losses stay up.')+'&url='+encodeURIComponent(url);sh.style.visibility='';}
   setText('rec-people-open',p.open+' open');setText('rec-people-graded',gradedText(p));
   setText('rec-engines-open',p.engines.open+' open');setText('rec-engines-graded',gradedText(p.engines));
   const l=document.getElementById('rec-last');if(!l)return;
   const pick=[p.last,p.engines.last].filter((x)=>x&&x.at>0).sort((a,b)=>b.at-a.at);
   const c=pick[0];
-  if(!c){l.innerHTML='<span class="market-name" style="color:var(--muted)">No graded call yet.</span>';return;}
+  if(!c){l.innerHTML='<span class="rec-by">No graded call yet.</span>';return;}
   const r=Number(c.r);const rTxt=Number.isFinite(r)?`<span class="${r>=0?'up':'dn'}" title="R = the result measured in units of the risk taken (entry to stop).">${r>=0?'+':''}${r.toFixed(2)}R</span>`:'';
   const path=typeof c.path==='string'&&c.path.startsWith('/feed/thesis/')?c.path:'/proof';
-  const by=c.caller?` &middot; <span style="text-transform:none">by ${esc(c.caller)}</span>`:'';const tag=c.engine?'<span class="rec-tag">STRATEGY</span>':'';
-  l.innerHTML=`<span class="market-name" style="color:var(--muted)">Last graded &middot; ${esc(agoShort(c.at))} ago${by}${tag}</span><span class="rec-what">${esc(c.symbol)} ${esc(c.direction)} &middot; ${c.outcome==='WIN'?'Win':'Loss'} ${rTxt}</span><a href="${APP}${esc(path)}">Check it &rarr;</a>`;
+  const by=c.caller?`<span class="rec-who" title="by ${esc(c.caller)}">by ${esc(c.caller)}</span>`:'';const tag=c.engine?'<span class="rec-tag">STRATEGY</span>':'';
+  l.innerHTML=`<span class="rec-by"><span class="rec-when">Last graded &middot; ${esc(agoShort(c.at))} ago${by?' &middot; ':''}</span>${by}${tag}</span><span class="rec-what">${esc(c.symbol)} ${esc(c.direction)} &middot; ${c.outcome==='WIN'?'Win':'Loss'} ${rTxt}</span><a href="${APP}${esc(path)}">Check it &rarr;</a>`;
 }
 /* A failed refresh keeps the last good read on screen; only a first load that fails shows the dashes. */
 let recLoaded=false;
