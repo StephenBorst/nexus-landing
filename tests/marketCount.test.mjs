@@ -15,7 +15,7 @@ const claimsIn = (s) => [...plain(s).matchAll(CLAIM)].map((m) => m[1]);
 
 test("the home page hardcodes no market count; the live Record card owns it", () => {
   const hero = read("index.html").match(/<p class="hero-sub">([\s\S]*?)<\/p>/)?.[1] ?? "";
-  assert.equal(hero, "Perp markets. One terminal.");
+  assert.equal(hero, "Trade spot and leveraged crypto, RWAs, indices, and commodities");
 });
 
 test("no page, meta tag, JSON-LD or text file states an 'N+ markets' count", () => {
