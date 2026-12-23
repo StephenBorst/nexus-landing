@@ -46,7 +46,7 @@ test("every shipped HTML page links unified OG card, X handle, manifest, theme-c
     assert.ok(html.includes(`content="@nexustradinglab"`), `${page}: twitter:site`);
     assert.ok(html.includes(`content="#0a0a0b"`), `${page}: theme-color`);
     assert.ok(html.includes(`href="/manifest.webmanifest"`), `${page}: manifest`);
-    for (const icon of ["/favicon.ico?v=2", "/favicon-48x48.png?v=2", "/favicon-192x192.png?v=2", "/favicon.svg?v=2", "/apple-touch-icon.png"]) {
+    for (const icon of ["/favicon.ico?v=3", "/favicon-48x48.png?v=3", "/favicon-192x192.png?v=3", "/favicon.svg?v=3", "/apple-touch-icon.png?v=3"]) {
       assert.ok(html.includes(`href="${icon}"`), `${page}: ${icon}`);
     }
     assert.doesNotMatch(html, /og-landing\.png/i, `${page}: no stale og-landing.png`);
@@ -78,6 +78,7 @@ test("JSON-LD is valid, includes Organization and WebApplication on root, and sa
 
 test("manifest.webmanifest, og-v2.png, and all icon PNGs exist with expected dimensions and dark theme", () => {
   const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(read("manifest.json"), read("manifest.webmanifest"), "manifest.json and manifest.webmanifest match");
   assert.equal(manifest.name, "Nexus Trading Labs");
   assert.equal(manifest.description, EXPECTED_DESC);
   assert.equal(manifest.background_color, "#0a0a0b");
