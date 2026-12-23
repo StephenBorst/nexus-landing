@@ -1,13 +1,10 @@
-// One market-count claim across the landing (borst 2026-12-16): the hardcoded "N+" in the hero, the Lab intro and
-// llms.txt must match, and match the app repo's store listings (StephenBorst/nexus, tools/marketCount.test.mjs pins
-// the same string). Tests never touch the network, so a bump = change MARKET_COUNT_CLAIM in BOTH repos together.
-// `#stat-mkts` stays live from Orderly: it is not this claim.
+// Nothing on the landing hardcodes a market count (borst 2026-12-23): `#stat-mkts` in the Record card, live from
+// Orderly, is the only one, so no written number can go stale. Tests never touch the network.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const MARKET_COUNT_CLAIM = "140+";
 const ROOT = new URL("..", import.meta.url).pathname;
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
 
@@ -16,24 +13,16 @@ const CLAIM = /\b(\d{2,3}\+)\s*(?:perp\s+)?(?:markets|perps)\b/gi;
 const plain = (s) => s.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&middot;|&amp;/g, " ").replace(/\s+/g, " ");
 const claimsIn = (s) => [...plain(s).matchAll(CLAIM)].map((m) => m[1]);
 
-test("the hero states the pinned count; the Lab intro does not repeat it", () => {
-  const html = read("index.html");
-  const hero = html.match(/<p class="hero-sub">([\s\S]*?)<\/p>/)?.[1] ?? "";
-  const lab = html.match(/<p class="lab-intro">([\s\S]*?)<\/p>/)?.[1] ?? "";
-  assert.deepEqual(claimsIn(hero), [MARKET_COUNT_CLAIM], "hero-sub");
-  assert.deepEqual(claimsIn(lab), [], "lab-intro");
+test("the home page hardcodes no market count; the live Record card owns it", () => {
+  const hero = read("index.html").match(/<p class="hero-sub">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  assert.equal(hero, "Perp markets. One terminal.");
 });
 
-test("llms.txt states the pinned count", () => {
-  assert.deepEqual(claimsIn(read("llms.txt")), [MARKET_COUNT_CLAIM]);
-});
-
-test("no page, meta tag, JSON-LD or text file states a different 'N+ markets'", () => {
+test("no page, meta tag, JSON-LD or text file states an 'N+ markets' count", () => {
   const files = readdirSync(ROOT).filter((f) => /\.(html|txt|xml)$/.test(f));
   assert.ok(files.includes("index.html") && files.includes("llms.txt"));
-  const wrong = [];
-  for (const f of files) for (const c of claimsIn(read(f))) if (c !== MARKET_COUNT_CLAIM) wrong.push(`${f}: ${c}`);
-  assert.deepEqual(wrong, [], `stale market-count claims (expected ${MARKET_COUNT_CLAIM}):\n${wrong.join("\n")}`);
+  assert.deepEqual(claimsIn("140+ perp markets, 130+ markets"), ["140+", "130+"], "the matcher still sees one");
+  assert.deepEqual(files.flatMap((f) => claimsIn(read(f)).map((c) => `${f}: ${c}`)), []);
 });
 
 test("the live market count stays live (#stat-mkts is filled from Orderly, never hardcoded)", () => {
