@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How grading works · Nexus Trading Labs</title>
-  <meta name="description" content="Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.">
+  <meta name="description" content="Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
   <link rel="canonical" href="https://nexustradinglabs.com/grading">
   <meta name="theme-color" content="#0a0a0b">
   <meta property="og:title" content="How grading works · Nexus Trading Labs">
-  <meta property="og:description" content="Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.">
+  <meta property="og:description" content="Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
   <meta property="og:url" content="https://nexustradinglabs.com/grading">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-23">
@@ -18,9 +18,9 @@
   <meta property="og:image:alt" content="Nexus Trading Labs — How grading works">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How grading works · Nexus Trading Labs">
-  <meta name="twitter:description" content="Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.">
+  <meta name="twitter:description" content="Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.">
   <meta name="twitter:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-23">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How grading works", "description": "Every call and every signal on Nexus is graded from public price. First touch of target or stop. Nothing self-reported. Losses stay up.", "url": "https://nexustradinglabs.com/grading", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How grading works", "description": "Every call on Nexus is graded from public price, and every strategy’s paper record is public. Nothing self-reported. Losses stay up.", "url": "https://nexustradinglabs.com/grading", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com"}}</script>
   <!-- Plain page on purpose: no scripts, no web fonts, no third-party requests. -->
   <link rel="stylesheet" href="/obsidian-mercury.css">
   <!-- Favicons: white mark on solid black so it stays visible on white search badges (mirrors nexus#658). -->
@@ -38,7 +38,7 @@
 
   <h1>How grading works</h1>
 
-  <p class="lede">Every call and every signal is graded from public price. Nothing is self-reported. Losses stay up.</p>
+  <p class="lede">Every call is graded from public price. Every strategy’s paper record is public. Nothing is self-reported. Losses stay up.</p>
 
   <h2>A trader’s call</h2>
   <ul>
@@ -50,24 +50,16 @@
     <li>The caller board ranks callers with 5+ graded calls and a positive average R. Losing calls stay public either way.</li>
   </ul>
 
-  <h2>Our own signals</h2>
+  <h2>Our own strategies</h2>
   <ul>
-    <li>Each signal is registered with its rule and a date before it is judged. Only events after that date count. A changed rule is a new signal, registered again.</li>
-    <li>Each event is graded in R on one fixed contract: stop at 1.2× the coin’s 4-hour ATR, target at 1.5× the stop, closed after 168 hours if neither is hit.</li>
-    <li>Every signal is tested against random entries on the same market, side and window, and on coins it was never picked on.</li>
+    <li>Each strategy’s rule and start date are written down before it counts. Only trades after that date are in its record. A changed rule is a new strategy with a new record.</li>
+    <li>Every one trades on paper, in public. Paper only, unless we switch it live by hand.</li>
+    <li>Its whole record is on <a href="https://trade.nexustradinglabs.com/proof">Proof</a>: trades, win rate beside the rate it needed to break even, net after fees and funding, drawdown, and how long it has run.</li>
+    <li>Net assumes $100 risked per trade, so strategies can be compared.</li>
+    <li>Almost all use one fixed exit: stop at 1.2× the coin’s 4-hour ATR, target at 1.5× the stop, closed after 168 hours if neither is hit. A strategy with its own exit has it fixed before it starts.</li>
+    <li>Each is also compared with random entries on the same market, side and window. The number shown is the share of random runs it beat.</li>
   </ul>
-  <p>The stages, in order:</p>
-  <ul>
-    <li><strong>Testing</strong>: under 30 new events, or no positive mean R yet.</li>
-    <li><strong>Lead</strong>: 30+ new events, mean R above 0, both halves agree.</li>
-    <li><strong>Edge</strong>: beats 95% of random entries and repeats on the holdout coins.</li>
-    <li><strong>Tradeable</strong>: its exit nets above 0 after fees over 30+ new trades.</li>
-    <li><strong>Paper</strong>: a paper agent trades it. 30 paper trades, judged after fees, before any live plan.</li>
-  </ul>
-  <p>Two different bars, on purpose: Edge at 95% is the scoreboard gate for a signal's event record, while the CLEARED badge at 90% judges its 30 paper trades against 300 matched random entries. Passing one does not pass the other.</p>
-  <p>Nothing retires. A signal that fails stays listed, keeps running in paper, and its record keeps updating. A signal can also fall back a stage. When it does, its paper agent keeps running, but nothing a higher stage allows is
-  applied: no live plan can be signed. It moves up again only after it holds the lost stage on two daily reads at least
-  7 days apart, with 15 new events since it fell.</p>
+  <p>There are no stages, badges or passing grades. A strategy is running or stopped, and live or not. The losing ones stay up.</p>
 
   <h2>Check it yourself</h2>
   <ul>

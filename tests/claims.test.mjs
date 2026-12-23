@@ -38,3 +38,15 @@ test("every link, icon, image and #section on our own site exists", () => {
     }
   }
 });
+
+// Open testing (2026-12-23): a strategy is running or stopped, live or not. Nothing on the site may describe the old ladder.
+test("no stages, badges or passing bars: the retired strategy ladder stays gone", () => {
+  for (const f of shipped.filter((f) => /\.(html|txt)$/.test(f))) {
+    const text = read(f).replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "");
+    assert.doesNotMatch(text, /\bCLEARED\b|cleared the bar|\bTradeable\b|holdout coins|30 paper trades|fall(?:s|en)? back a stage|every signal.s stage|whatever its stage/i, f);
+  }
+});
+
+test("a live strategy's line prints its trade count, with no target", () => {
+  assert.doesNotMatch(read("index.html"), /paper\.target/);
+});
