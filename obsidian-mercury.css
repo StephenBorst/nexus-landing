@@ -106,6 +106,16 @@
 }
 .nx-pill-nav:hover::before{opacity:1;filter:brightness(1.25)}
 
+/* Obsidian card surface: smoked glass with a lit top edge (nexus app/styles/index.css .nx-obsidian, on this page's tokens).
+   The .card form wins over the home page's inline .card rule, which loads after this file. */
+.nx-obsidian,.card.nx-obsidian{
+  background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0) 38%),linear-gradient(180deg,rgba(0,0,0,0.22),rgba(0,0,0,0.22)),var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.10),0 1px 0 rgba(0,0,0,0.4);
+}
+a.card.nx-obsidian:hover{border-color:var(--border-strong)}
+
 /* Standalone subpage shell (/grading, /paper, /agent-safety, /privacy). */
 body.nx-subpage{
   margin:0;
