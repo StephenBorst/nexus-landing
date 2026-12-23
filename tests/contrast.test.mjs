@@ -1,10 +1,15 @@
-// Text on the home page stays readable (WCAG AA, 4.5:1) on both page surfaces, and the rule-only tone never colours text.
+// Text on every page stays readable (WCAG AA, 4.5:1) on both page surfaces, and all pages share obsidian-mercury.css.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const token = (n) => html.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
+const ROOT = new URL("..", import.meta.url).pathname;
+const read = (f) => readFileSync(`${ROOT}${f}`, "utf8");
+const html = read("index.html");
+const sharedCss = read("obsidian-mercury.css");
+const PAGES = ["index.html", "grading.html", "paper.html", "agent-safety.html", "privacy.html"];
+
+const token = (n) => sharedCss.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
 const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
   .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -23,6 +28,21 @@ test("the surfaces stay obsidian", () => {
   assert.equal(token("bg2"), "#141416");
 });
 
+test("every shipped HTML page loads shared obsidian-mercury.css with no --muted override and no green brand", () => {
+  for (const p of PAGES) {
+    const src = read(p);
+    assert.match(src, /<link rel="stylesheet" href="\/obsidian-mercury\.css"\/?>/, p);
+    assert.doesNotMatch(src, /--muted:/, `${p}: must inherit --muted from obsidian-mercury.css`);
+    assert.doesNotMatch(src, /#71717a/i, `${p}: failing muted gray must stay gone`);
+    if (p !== "index.html") {
+      assert.match(src, /class="nx-subnav"/, `${p}: shared Obsidian Mercury header`);
+      assert.match(src, /src="\/logo-mark\.svg"/, `${p}: transparent header logo`);
+      assert.match(src, /class="nx-pill-silver nx-pill-nav"/, `${p}: header metallic pill CTA`);
+      assert.doesNotMatch(src, /var\(--green\)|#3ecf8e/i, `${p}: bone-only accents on subpages`);
+    }
+  }
+});
+
 test("--accent-dim colours text nowhere that is drawn", () => {
   // Unused leftovers in the stylesheet, on no element of the page.
   const unused = ["market-lev", "card-tag", "card-num", "td-lev"];
@@ -34,10 +54,10 @@ test("--accent-dim colours text nowhere that is drawn", () => {
 
 test("obsidian mercury pill text clears 4.5:1 contrast on both --bg and --bg2", () => {
   const pillText = token("text");
-  assert.match(html, /--nx-pill-bg:/);
-  assert.match(html, /--nx-pill-border:rgba\(255,255,255,0\.30\)/);
-  assert.match(html, /--nx-pill-rim:/);
-  assert.match(html, /--nx-pill-flare:/);
+  assert.match(sharedCss, /--nx-pill-bg:/);
+  assert.match(sharedCss, /--nx-pill-border:rgba\(255,255,255,0\.30\)/);
+  assert.match(sharedCss, /--nx-pill-rim:/);
+  assert.match(sharedCss, /--nx-pill-flare:/);
   // Composite top sheen (white 5% over obsidian rgba(10,10,11,0.72)) over both page surfaces.
   const toHex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
