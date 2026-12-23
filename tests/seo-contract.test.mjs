@@ -46,7 +46,7 @@ test("every shipped HTML page links unified OG card, X handle, manifest, theme-c
     assert.ok(html.includes(`content="@nexustradinglab"`), `${page}: twitter:site`);
     assert.ok(html.includes(`content="#0a0a0b"`), `${page}: theme-color`);
     assert.ok(html.includes(`href="/manifest.webmanifest"`), `${page}: manifest`);
-    for (const icon of ["/favicon.ico?v=2", "/favicon-48x48.png?v=2", "/favicon-192x192.png?v=2", "/favicon.svg?v=2", "/apple-touch-icon.png"]) {
+    for (const icon of ["/favicon.ico?v=3", "/favicon-48x48.png?v=3", "/favicon-192x192.png?v=3", "/favicon.svg?v=3", "/apple-touch-icon.png"]) {
       assert.ok(html.includes(`href="${icon}"`), `${page}: ${icon}`);
     }
     assert.doesNotMatch(html, /og-landing\.png/i, `${page}: no stale og-landing.png`);
