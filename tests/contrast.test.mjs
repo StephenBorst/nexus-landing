@@ -31,3 +31,21 @@ test("--accent-dim colours text nowhere that is drawn", () => {
   assert.deepEqual(rules.filter((s) => !unused.some((c) => s === `.${c}`)), []);
   assert.doesNotMatch(html, /style="[^"]*[;"]color:var\(--accent-dim\)/);
 });
+
+test("obsidian mercury pill text clears 4.5:1 contrast on both --bg and --bg2", () => {
+  const pillText = token("text");
+  assert.match(html, /--nx-pill-bg:/);
+  assert.match(html, /--nx-pill-border:rgba\(255,255,255,0\.30\)/);
+  assert.match(html, /--nx-pill-rim:/);
+  assert.match(html, /--nx-pill-flare:/);
+  // Composite top sheen (white 5% over obsidian rgba(10,10,11,0.72)) over both page surfaces.
+  const toHex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const blend = (top, topA, under) => top.map((v, i) => v * topA + under[i] * (1 - topA));
+  for (const bg of ["bg", "bg2"]) {
+    const obsidian = blend([10, 10, 11], 0.72, rgb(token(bg)));
+    const brightest = blend([255, 255, 255], 0.05, obsidian);
+    const cr = ratio(pillText, toHex(brightest));
+    assert.ok(cr >= 4.5, `pill text on ${bg}: ${cr.toFixed(2)}`);
+  }
+});
