@@ -78,7 +78,7 @@
     .stat-value{font-family:var(--sans);font-size:26px;line-height:32px;min-height:32px;font-weight:700;color:var(--text)}
     .stat-value span{font-size:13px;color:var(--accent);font-family:var(--mono);font-weight:400}
     .stats-markets{border-top:1px solid var(--border)}
-    /* One 44px line while there is no headline; grows only when a read clears and there is something to say. */
+    /* One 44px line while there is no headline; grows only when a strategy is live and there is something to say. */
     .rec-head{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-bottom:1px solid var(--border);text-decoration:none}
     .rec-title{font-family:var(--serif);font-size:18px;line-height:1.35;color:var(--text)}
     .rec-title:empty{display:none}
@@ -394,7 +394,7 @@
     <h2 class="section-title">See how we keep score.</h2>
     <div class="trust-callout" style="border-left-color:var(--fog);max-width:820px;margin-bottom:28px">
       <span class="trust-icon" style="color:var(--fog)">&#9670;</span>
-      <span>Every read in the engine is graded in public. Forward returns. No lookahead. Walk-forward. None has cleared the bar yet. The reads are still in testing, and the fails stay on the board. The board is settled trades, not a highlight reel.</span>
+      <span>30+ strategies trade on paper, in public. Every trade each one made is on its record, after fees and funding. The losing ones stay up. None trades real money until we switch it live by hand.</span>
     </div>
     <div class="hero-actions proof-actions">
       <a href="https://trade.nexustradinglabs.com/proof" class="btn-primary nx-pill-silver">See the proof</a>
@@ -689,12 +689,12 @@ function renderRecord(p){
   if(!ok){setText('rec-title','');setText('rec-paper','');setText('rec-sub','Live counts are unavailable right now.');['rec-people-open','rec-engines-open'].forEach(id=>setText(id,'—'));['rec-people-graded','rec-engines-graded'].forEach(id=>setText(id,''));
     const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="rec-by">Record unavailable right now.</span>';return;}
   const h=p.headline;setText('rec-title',h&&h.title?h.title:'');setText('rec-sub',h&&h.sub?h.sub:'People and strategies, counted apart.');
-  // A cleared read's paper progress (pulse `signals`): a trade count against the 30-trade gate, never a paper P&L.
-  // Only a read the headline names (h.axes): `signals` also lists Paper reads that didn't clear (the app's
-  // clearedSignals rule, app/lib/signalProgress.mjs; clear-day rehearsal, 2026-11-29).
+  // A live strategy's paper trade count (pulse `signals`), never a paper P&L. Only one the headline names (h.axes): the
+  // app's liveSignals rule, app/lib/signalProgress.mjs. `cleared` is the wire's old field name; since 2026-12-23 it means
+  // switched live by hand.
   const named=new Set(h&&h.cleared&&Array.isArray(h.axes)?h.axes:[]);
   const sg=Array.isArray(p.signals)?p.signals.find(x=>x&&x.paper&&named.has(x.axis))||null:null;
-  setText('rec-paper',sg?(sg.paper.trades==null?'On paper: count unread right now.':`On paper: ${sg.paper.trades} of ${sg.paper.target} trades. Nothing is armed.`):'');
+  setText('rec-paper',sg?(sg.paper.trades==null?'On paper: count unread right now.':`On paper: ${sg.paper.trades} closed ${sg.paper.trades===1?'trade':'trades'}.`):'');
   // Share: an X post linking the record card (og.nexustradinglabs.com/share/record unfurls into /og/record.png,
   // the same counts as this panel). Dated so X never shows an older day's card. Only once the pulse read.
   const sh=document.getElementById('rec-share');
