@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paper mode · Nexus Trading Labs</title>
-  <meta name="description" content="Paper trading on Nexus: your own agent on simulated fills, and our strategies running on paper in public. No funds at risk.">
+  <meta name="description" content="Paper mode runs the whole workflow and the agent on simulated fills. No funds at risk. Paper and live records never mix.">
   <link rel="canonical" href="https://nexustradinglabs.com/paper">
   <meta name="theme-color" content="#0a0a0b">
   <meta property="og:title" content="Paper mode · Nexus Trading Labs">
-  <meta property="og:description" content="Paper trading on Nexus: your own agent on simulated fills, and our strategies running on paper in public. No funds at risk.">
+  <meta property="og:description" content="Paper mode runs the whole workflow and the agent on simulated fills. No funds at risk. Paper and live records never mix.">
   <meta property="og:url" content="https://nexustradinglabs.com/paper">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-22">
+  <meta property="og:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-19">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="The Nexus Trading Labs mark and name on black">
+  <meta property="og:image:alt" content="Nexus Trading Labs — Paper mode">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Paper mode · Nexus Trading Labs">
-  <meta name="twitter:description" content="Paper trading on Nexus: your own agent on simulated fills, and our strategies running on paper in public. No funds at risk.">
-  <meta name="twitter:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-22">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Paper mode", "description": "Paper trading on Nexus: your own agent on simulated fills, and our strategies running on paper in public. No funds at risk.", "url": "https://nexustradinglabs.com/paper", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com"}}</script>
+  <meta name="twitter:description" content="Paper mode runs the whole workflow and the agent on simulated fills. No funds at risk. Paper and live records never mix.">
+  <meta name="twitter:image" content="https://nexustradinglabs.com/og-landing.png?v=2026-12-19">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Paper mode", "description": "Paper mode runs the whole workflow and the agent on simulated fills. No funds at risk. Paper and live records never mix.", "url": "https://nexustradinglabs.com/paper", "publisher": {"@type": "Organization", "name": "Nexus Trading Labs", "url": "https://nexustradinglabs.com"}}</script>
   <!-- Plain page on purpose: no scripts, no web fonts, no third-party requests. -->
   <style>
     :root{--bg:#0a0a0b;--border:#232327;--text:#f4f4f5;--fog:#a1a1aa;--muted:#71717a;--brand:#ededf0}
@@ -58,7 +58,7 @@
 
   <h1>Paper mode</h1>
 
-  <p class="lede">Simulated trades at real prices. No funds at risk.</p>
+  <p class="lede">The full workflow and the agent, on simulated fills. No funds at risk.</p>
 
   <h2>What it is</h2>
   <ul>
@@ -67,26 +67,23 @@
     <li>Paper and live records never mix. A paper result never shows up as a live one.</li>
   </ul>
 
-  <h2>Your own agent</h2>
+  <h2>What paper leaves out</h2>
   <ul>
-    <li>Its running paper P&amp;L has <strong>no fees and no funding</strong> in it. It reads better than live would.</li>
-    <li>The app shows an after-costs line next to it: a trading fee on both sides and the funding each position paid. Go by that one.</li>
-    <li>Paper also fills at the marked price, with no slippage. A real order can fill worse.</li>
+    <li>Paper P&amp;L has <strong>no fees and no funding</strong>. It reads better than live would.</li>
+    <li>The app shows an after-costs line next to it: a taker fee on both legs and the funding each position paid.</li>
   </ul>
 
-  <h2>Our strategies</h2>
+  <h2>How a signal earns live money</h2>
   <ul>
-    <li>All of them run on paper, in public, at the same time. None needs to pass anything to start, and none is stopped for losing.</li>
-    <li>Their dollar totals already have <strong>fees and funding taken out</strong>, and show from the first trade: the total across all bots, $100 risked per trade.</li>
-    <li>Every closed trade is kept for good.</li>
+    <li>A signal that clears its bar gets its own paper agent.</li>
+    <li>It runs 30 paper trades. Each one is listed with its R. No dollar total is shown until the sample is complete.</li>
+    <li>A parity check confirms the agent traded what the grade grades, hour by hour.</li>
+    <li>Only then is a live plan written: size, daily cap, kill rule. A person signs it.</li>
+    <li>A signal that falls back a stage keeps its paper agent running, but no live plan can be signed until it earns the stage back.</li>
   </ul>
-  <p>You can run any of them on paper yourself. That run is yours: it doesn’t change the public record.</p>
+  <a class="cta" href="https://trade.nexustradinglabs.com/proof">Every signal’s stage, and its paper run &rarr;</a>
 
-  <h2>Where real money starts</h2>
-  <p>This is the one hard gate. A strategy has to do well on new data, then finish its first 30 paper trades above zero after costs and ahead of random entries. Only then can a live plan be written: size, daily cap, when to stop. A person signs it. <a href="/grading">How we count &rarr;</a></p>
-  <a class="cta" href="https://trade.nexustradinglabs.com/proof">See every strategy &rarr;</a>
-
-  <p class="more">More: <a href="/grading">How we count</a> · <a href="/agent-safety">Agent safety</a></p>
+  <p class="more">More: <a href="/grading">How grading works</a> · <a href="/agent-safety">Agent safety</a></p>
   <footer>
     Nexus Trading Labs LLC · <a href="https://trade.nexustradinglabs.com">trade.nexustradinglabs.com</a> · <a href="/privacy">Privacy</a>
   </footer>
