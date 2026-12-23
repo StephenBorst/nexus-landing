@@ -1,0 +1,101 @@
+// Unified SEO, link-preview, icon, manifest, and JSON-LD contract for nexus-landing.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const read = (f) => readFileSync(`${ROOT}${f}`, "utf8");
+const readBin = (f) => readFileSync(`${ROOT}${f}`);
+
+const EXPECTED_DESC = "Perp and spot trading terminal with an open public paper Lab. Raw trade records, no hype.";
+const EXPECTED_OG = "https://nexustradinglabs.com/og-v2.png";
+const EXPECTED_X = "https://x.com/nexustradinglab";
+const PAGES = ["index.html", "agent-safety.html", "grading.html", "paper.html", "privacy.html"];
+
+function pngSize(buf) {
+  assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "valid PNG");
+  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+}
+
+test("root index.html matches the unified brand SEO contract", () => {
+  const html = read("index.html");
+  assert.match(html, /<title>Nexus Trading Labs<\/title>/);
+  assert.ok(html.includes(`<meta name="description" content="${EXPECTED_DESC}"/>`));
+  assert.ok(html.includes(`<meta property="og:description" content="${EXPECTED_DESC}"/>`));
+  assert.ok(html.includes(`<meta name="twitter:description" content="${EXPECTED_DESC}"/>`));
+  assert.ok(html.includes(`<meta property="og:site_name" content="Nexus Trading Labs"/>`));
+  assert.ok(html.includes(`<meta property="og:url" content="https://nexustradinglabs.com/"/>`));
+  assert.ok(html.includes(`<link rel="canonical" href="https://nexustradinglabs.com/"/>`));
+  assert.ok(html.includes(`<meta property="og:image" content="${EXPECTED_OG}"/>`));
+  assert.ok(html.includes(`<meta name="twitter:image" content="${EXPECTED_OG}"/>`));
+  assert.ok(html.includes(`<meta property="og:image:width" content="1200"/>`));
+  assert.ok(html.includes(`<meta property="og:image:height" content="630"/>`));
+  assert.ok(html.includes(`<meta property="og:image:alt" content="Nexus Trading Labs"/>`));
+  assert.ok(html.includes(`<meta name="twitter:card" content="summary_large_image"/>`));
+  assert.ok(html.includes(`<meta name="twitter:site" content="@nexustradinglab"/>`));
+  assert.ok(html.includes(`<meta name="theme-color" content="#0a0a0b"/>`));
+  assert.ok(html.includes(`<link rel="manifest" href="/manifest.webmanifest"/>`));
+});
+
+test("every shipped HTML page links unified OG card, X handle, manifest, theme-color, and favicons", () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    assert.ok(html.includes(`content="${EXPECTED_OG}"`), `${page}: og/twitter image`);
+    assert.ok(html.includes(`content="Nexus Trading Labs"`), `${page}: og:site_name`);
+    assert.ok(html.includes(`content="@nexustradinglab"`), `${page}: twitter:site`);
+    assert.ok(html.includes(`content="#0a0a0b"`), `${page}: theme-color`);
+    assert.ok(html.includes(`href="/manifest.webmanifest"`), `${page}: manifest`);
+    for (const icon of ["/favicon.ico?v=2", "/favicon-48x48.png?v=2", "/favicon-192x192.png?v=2", "/favicon.svg?v=2", "/apple-touch-icon.png"]) {
+      assert.ok(html.includes(`href="${icon}"`), `${page}: ${icon}`);
+    }
+    assert.doesNotMatch(html, /og-landing\.png/i, `${page}: no stale og-landing.png`);
+    assert.doesNotMatch(html, /discord\.gg|discord\.com|t\.me\//i, `${page}: no Discord/Telegram invite links`);
+  }
+});
+
+test("JSON-LD is valid, includes Organization and WebApplication on root, and sameAs links X only", () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    if (page === "index.html") {
+      const types = new Set(blocks.map((b) => b["@type"]));
+      assert.ok(types.has("Organization"), "root has Organization");
+      assert.ok(types.has("WebApplication"), "root has WebApplication");
+      const org = blocks.find((b) => b["@type"] === "Organization");
+      assert.deepEqual(org.sameAs, [EXPECTED_X]);
+      assert.equal(org.description, EXPECTED_DESC);
+      const app = blocks.find((b) => b["@type"] === "WebApplication");
+      assert.equal(app.description, EXPECTED_DESC);
+      assert.deepEqual(app.publisher.sameAs, [EXPECTED_X]);
+    }
+    for (const b of blocks) {
+      if (b.publisher?.sameAs) assert.deepEqual(b.publisher.sameAs, [EXPECTED_X], `${page}: publisher.sameAs`);
+      if (b.sameAs) assert.deepEqual(b.sameAs, [EXPECTED_X], `${page}: sameAs`);
+    }
+  }
+});
+
+test("manifest.webmanifest, og-v2.png, and all icon PNGs exist with expected dimensions and dark theme", () => {
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(manifest.name, "Nexus Trading Labs");
+  assert.equal(manifest.description, EXPECTED_DESC);
+  assert.equal(manifest.background_color, "#0a0a0b");
+  assert.equal(manifest.theme_color, "#0a0a0b");
+  assert.deepEqual(pngSize(readBin("og-v2.png")), [1200, 630]);
+  assert.deepEqual(pngSize(readBin("apple-touch-icon.png")), [180, 180]);
+  assert.deepEqual(pngSize(readBin("icon-192.png")), [192, 192]);
+  assert.deepEqual(pngSize(readBin("icon-512.png")), [512, 512]);
+  assert.ok(existsSync(`${ROOT}favicon.svg`), "favicon.svg exists");
+  assert.ok(existsSync(`${ROOT}favicon.ico`), "favicon.ico exists");
+  assert.ok(createHash("sha256").update(readBin("favicon.svg")).digest("hex").length === 64);
+});
+
+test("robots.txt and sitemap.xml are present and consistent", () => {
+  assert.match(read("robots.txt"), /^Allow:\s*\/$/m);
+  assert.match(read("robots.txt"), /^Sitemap:\s*https:\/\/nexustradinglabs\.com\/sitemap\.xml$/m);
+  const sm = read("sitemap.xml");
+  for (const loc of ["/", "/privacy", "/grading", "/paper", "/agent-safety"]) {
+    assert.ok(sm.includes(`<loc>https://nexustradinglabs.com${loc}</loc>`), loc);
+  }
+});
