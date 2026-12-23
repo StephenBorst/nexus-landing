@@ -340,7 +340,7 @@
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nexus Trading Labs?", "acceptedAnswer": {"@type": "Answer", "text": "An on-chain trading terminal built on Orderly Network. Read the market. Size the trade in The Nexus Thesis Engine. Run it yourself or hand it to an agent. Every call is graded from public price."}}, {"@type": "Question", "name": "Do you ever hold my funds or keys?", "acceptedAnswer": {"@type": "Answer", "text": "Never. You trade from your own wallet. Settlement runs on Orderly’s on-chain infrastructure. An agent gets an order-only key. It can trade. It can never withdraw."}}, {"@type": "Question", "name": "Do I need an account or KYC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Connect a wallet. No sign-up. No KYC. The feed, the leaderboards and Wallet X-Ray are open before you connect."}}, {"@type": "Question", "name": "What does “graded from public price” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Every thesis and agent trade is scored from public price. First touch of target vs stop. Nothing self-reported. The ledger is hash-chained. Anyone can recompute it."}}, {"@type": "Question", "name": "Can I try it without risking money?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper mode runs the full workflow and the agent on simulated fills. No funds at risk. Go live when you decide."}}, {"@type": "Question", "name": "Is the autonomous agent safe to run?", "acceptedAnswer": {"@type": "Answer", "text": "It trades your rules inside hard limits. A daily-loss cap. A max trades per day. A one-tap kill. Its key is order-only. Pause or stop it anytime. Start in paper."}}, {"@type": "Question", "name": "What is $NEXUS?", "acceptedAnswer": {"@type": "Answer", "text": "A community token on Base. It pays for Nexus data and PRO. Holding it unlocks access. No yield. No revenue share. No dividends. PRO is a software subscription. $NEXUS is not an investment."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nexus Trading Labs?", "acceptedAnswer": {"@type": "Answer", "text": "An on-chain trading terminal built on Orderly Network. Read the market. Size the trade in The Nexus Thesis Engine. Run it yourself or hand it to an agent. Every call settles from public price."}}, {"@type": "Question", "name": "Do you ever hold my funds or keys?", "acceptedAnswer": {"@type": "Answer", "text": "Never. You trade from your own wallet. Settlement runs on Orderly’s on-chain infrastructure. An agent gets an order-only key. It can trade. It can never withdraw."}}, {"@type": "Question", "name": "Do I need an account or KYC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Connect a wallet. No sign-up. No KYC. The feed, the leaderboards and Wallet X-Ray are open before you connect."}}, {"@type": "Question", "name": "What does “settled from public price” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Every thesis and agent trade settles from public price. First touch of target vs stop. Nothing self-reported. The ledger is hash-chained. Anyone can recompute it."}}, {"@type": "Question", "name": "Can I try it without risking money?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper mode runs the full workflow and the agent on simulated fills. No funds at risk. Go live when you decide."}}, {"@type": "Question", "name": "Is the autonomous agent safe to run?", "acceptedAnswer": {"@type": "Answer", "text": "It trades your rules inside hard limits. A daily-loss cap. A max trades per day. A one-tap kill. Its key is order-only. Pause or stop it anytime. Start in paper."}}, {"@type": "Question", "name": "What is $NEXUS?", "acceptedAnswer": {"@type": "Answer", "text": "A community token on Base. It pays for Nexus data and PRO. Holding it unlocks access. No yield. No revenue share. No dividends. PRO is a software subscription. $NEXUS is not an investment."}}]}
   </script>
   <!-- Favicons: white mark on solid black so it stays visible on white search badges (mirrors nexus#658). -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="any">
@@ -386,7 +386,7 @@
       <div class="stats-header">
         <span class="rec-name">The record</span>
         <span class="live-dot" id="rec-live" style="visibility:hidden">LIVE</span>
-        <span class="rec-rule">Every call scored from public price</span>
+        <span class="rec-rule">Every call settled from public price</span>
       </div>
       <a class="rec-head" id="rec-head" href="https://trade.nexustradinglabs.com/proof">
         <span class="rec-title" id="rec-title"></span>
@@ -406,7 +406,7 @@
         </div>
       </div>
       <div class="stats-markets">
-        <div class="market-row rec-last" id="rec-last"><span class="rec-by"><span class="rec-when">Last graded</span></span><span class="skel" style="width:140px"></span></div>
+        <div class="market-row rec-last" id="rec-last"><span class="rec-by"><span class="rec-when">Last closed</span></span><span class="skel" style="width:140px"></span></div>
       </div>
       <div class="rec-foot">
         <span id="mk-line" class="mk-loading"><b id="stat-mkts">&mdash;</b> markets &middot; 24h volume <b id="stat-vol">&mdash;</b> &middot; OI <b id="stat-oi">&mdash;</b> on&nbsp;Orderly</span>
@@ -420,7 +420,7 @@
 <section class="section section-alt" id="proof">
   <div class="container">
     <div class="section-label">Proof</div>
-    <h2 class="section-title">See how we keep score.</h2>
+    <h2 class="section-title">Raw public records. Nothing hidden.</h2>
     <div class="trust-callout" style="border-left-color:var(--fog);max-width:820px;margin-bottom:28px">
       <span class="trust-icon" style="color:var(--fog)">&#9670;</span>
       <span>30+ strategies trade on paper, in public. Every trade each one made is on its record, after fees and funding. The losing ones stay up. None trades real money until we switch it live by hand.</span>
@@ -428,23 +428,23 @@
     <div class="hero-actions proof-actions">
       <a href="https://trade.nexustradinglabs.com/proof" class="btn-primary nx-pill-silver">See the proof</a>
     </div>
-    <!-- Graded X Calls & Verified Leaderboard Callout -->
+    <!-- Public X Calls & Verified Leaderboard Callout -->
     <div style="border:1px solid var(--border);border-radius:10px;background:var(--bg2);padding:28px 24px;margin:32px 0 36px;max-width:820px;box-sizing:border-box">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
         <span class="tag-badge" style="margin-bottom:0">Verified X leaderboard</span>
         <span style="font-family:var(--mono);font-size:11px;color:var(--fog);letter-spacing:0.04em">PUBLIC RECORD</span>
       </div>
       <h3 style="font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.25;letter-spacing:-0.015em;color:var(--text);margin-bottom:12px">
-        Paste an X call. See how it grades.
+        Paste an X call. Track how it settles.
       </h3>
       <p style="font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--fog);margin-bottom:20px">
-        Three steps. Every call is graded from the moment it is posted on Nexus, never from the X post&rsquo;s time.
+        Three steps. Every call is tracked from the moment it is posted on Nexus, never from the X post&rsquo;s time.
       </p>
       <div class="grid3" style="gap:12px;margin-bottom:24px">
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 14px;box-sizing:border-box">
           <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--muted);margin-bottom:6px">1</div>
           <div style="font-family:var(--sans);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Paste an X post</div>
-          <div style="font-family:var(--sans);font-size:12px;line-height:1.55;color:var(--muted)">Paste a link to any X post. We read the setup, and the grade starts when you post it on Nexus, not at the X post&rsquo;s time.</div>
+          <div style="font-family:var(--sans);font-size:12px;line-height:1.55;color:var(--muted)">Paste a link to any X post. We read the setup, and tracking starts when you post it on Nexus, not at the X post&rsquo;s time.</div>
         </div>
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 14px;box-sizing:border-box">
           <div style="font-family:var(--sans);font-size:18px;font-weight:800;color:var(--muted);margin-bottom:6px">2</div>
@@ -482,12 +482,12 @@
       </a>
       <div class="card nx-obsidian">
         <div class="card-title">The Nexus Thesis Engine</div>
-        <p class="card-desc">Entry, stop, targets by R. Funding cost. Live P&amp;L. Publish it and the call is time-stamped and graded from public price.</p>
+        <p class="card-desc">Entry, stop, targets by R. Funding cost. Live P&amp;L. Publish it and the call is time-stamped and settled from public price.</p>
         <a class="card-link" href="https://trade.nexustradinglabs.com/lab">&#9670; Miroshark sim &rarr;</a>
       </div>
       <a class="card nx-obsidian" href="https://trade.nexustradinglabs.com/analyze">
         <div class="card-title">Wallet X-Ray</div>
-        <p class="card-desc">Grade any wallet&rsquo;s perp record from public settlement. No login. A consistency score separates a lucky run from a steady one.</p>
+        <p class="card-desc">Track any wallet&rsquo;s perp record from public settlement. No login. A consistency score separates a lucky run from a steady one.</p>
         <span class="card-link">Open X-Ray &rarr;</span>
       </a>
       <a class="card nx-obsidian" href="https://trade.nexustradinglabs.com/lab">
@@ -544,7 +544,7 @@
         <li><strong>Q Signals</strong>Quotient fair value vs the live prediction market. $0.01 USDC per pull. Your wallet. No markup.</li>
         <li><strong>Advanced analytics</strong>Deeper breakdowns, exports and longer history on your record.</li>
         <li><strong>Priority copy</strong>Early access to copy top traders and agents.</li>
-        <li><strong>Verified data API</strong>Programmatic access to the graded leaderboard.</li>
+        <li><strong>Verified data API</strong>Programmatic access to the public leaderboard.</li>
         <li><strong>Unlimited theses</strong>No cap on saved or published theses.</li>
         <li><strong>Priority support</strong>Front of the line for help and new Lab features.</li>
         <li><strong>Hosted copilot</strong>Run the AI Copilot without your own key.</li>
@@ -562,7 +562,7 @@
     <div class="faq-list">
       <details class="faq-item" open>
         <summary class="faq-q">What is Nexus Trading Labs?</summary>
-        <p class="faq-a">An on-chain trading terminal built on <a href="https://orderly.network/docs" target="_blank" rel="noopener">Orderly Network &#8599;</a>. Read the market. Size the trade in The Nexus Thesis Engine. Run it yourself or hand it to an agent. Every call is graded from public price.</p>
+        <p class="faq-a">An on-chain trading terminal built on <a href="https://orderly.network/docs" target="_blank" rel="noopener">Orderly Network &#8599;</a>. Read the market. Size the trade in The Nexus Thesis Engine. Run it yourself or hand it to an agent. Every call settles from public price.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Do you ever hold my funds or keys?</summary>
@@ -573,8 +573,8 @@
         <p class="faq-a">No. Connect a wallet. No sign-up. No KYC. The feed, the leaderboards and Wallet X-Ray are open before you connect.</p>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">What does &ldquo;graded from public price&rdquo; mean?</summary>
-        <p class="faq-a">Every thesis and agent trade is scored from public price. First touch of target vs stop. Nothing self-reported. The ledger is hash-chained. Anyone can recompute it. <a class="faq-more" href="/grading">How grading works &rarr;</a></p>
+        <summary class="faq-q">What does &ldquo;settled from public price&rdquo; mean?</summary>
+        <p class="faq-a">Every thesis and agent trade settles from public price. First touch of target vs stop. Nothing self-reported. The ledger is hash-chained. Anyone can recompute it. <a class="faq-more" href="/grading">How calls settle &rarr;</a></p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Can I try it without risking money?</summary>
@@ -597,7 +597,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logo">Nexus Trading Labs</div>
-      <p class="footer-tag">An onchain trading terminal with a public grade. Non-custodial. Built on Orderly.</p>
+      <p class="footer-tag">An onchain trading terminal with a public record. Non-custodial. Built on Orderly.</p>
       <div class="footer-socials">
         <a href="https://x.com/nexustradinglab" target="_blank" rel="noopener" aria-label="Nexus on X">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -623,7 +623,7 @@
       <ul>
         <li><a href="https://orderly.network/docs" target="_blank" rel="noopener">Orderly Docs &#8599;</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="/grading">How grading works</a></li>
+        <li><a href="/grading">How calls settle</a></li>
         <li><a href="/paper">Paper mode</a></li>
         <li><a href="/agent-safety">Agent safety</a></li>
       </ul>
@@ -701,16 +701,16 @@ let quickTries=0;
 async function refresh(){const ms=await fetchData();if(Object.keys(LEV).length===0)fetchLeverage();if(!ms.length){if(!loaded){if(quickTries<2){quickTries++;setTimeout(refresh,2000*quickTries);return;}if(!painted)failSoft();}return;}quickTries=0;loaded=true;painted=true;ms.sort((a,b)=>(parseFloat(b['24h_amount'])||0)-(parseFloat(a['24h_amount'])||0));renderTicker(ms);renderStats(ms);}
 refresh();setInterval(refresh,30000);
 
-// The record: open calls, graded this week, the last graded call and the /proof headline, from
+// The record: open calls, closed this week, the last settled call and the /proof headline, from
 // GET /calls/pulse (the app's lab-api; public counts, any origin). Same rule as the app's chip
 // (app/lib/callPulse.mjs): PEOPLE and OUR ENGINES counted apart, never blended; real numbers always; a
-// quiet week shows the last grade's age instead of a bare 0. Unreadable = dashes and no claim. A reply
+// quiet week shows the last close's age instead of a bare 0. Unreadable = dashes and no claim. A reply
 // without the `engines` block is the old shape (strategies mixed into the top-level numbers): no claim either.
 const PULSE='https://og.nexustradinglabs.com/calls/pulse';
 const APP='https://trade.nexustradinglabs.com';
 function agoShort(at){const ms=Math.max(0,Date.now()-Number(at));if(ms<3600000)return Math.max(1,Math.floor(ms/60000))+'m';if(ms<172800000)return Math.floor(ms/3600000)+'h';return Math.floor(ms/86400000)+'d';}
 function setText(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
-function gradedText(b){return b.gradedWeek===0&&b.last&&b.last.at>0?'last graded '+agoShort(b.last.at)+' ago':b.gradedWeek+' graded this week';}
+function gradedText(b){return b.gradedWeek===0&&b.last&&b.last.at>0?'last closed '+agoShort(b.last.at)+' ago':b.gradedWeek+' closed this week';}
 const validBlock=(b)=>!!b&&Number.isFinite(b.open)&&Number.isFinite(b.gradedWeek);
 function renderRecord(p){
   const ok=p&&p.ok&&validBlock(p)&&validBlock(p.engines);
@@ -728,17 +728,17 @@ function renderRecord(p){
   // the same counts as this panel). Dated so X never shows an older day's card. Only once the pulse read.
   const sh=document.getElementById('rec-share');
   if(sh){const day=new Date().toISOString().slice(0,10);const url='https://og.nexustradinglabs.com/share/record?v='+day;
-    sh.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('The record. Every call graded from public price. Losses stay up.')+'&url='+encodeURIComponent(url);sh.style.visibility='';}
+    sh.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('The record. Every call settled from public price. Losses stay up.')+'&url='+encodeURIComponent(url);sh.style.visibility='';}
   setText('rec-people-open',p.open+' open');setText('rec-people-graded',gradedText(p));
   setText('rec-engines-open',p.engines.open+' open');setText('rec-engines-graded',gradedText(p.engines));
   const l=document.getElementById('rec-last');if(!l)return;
   const pick=[p.last,p.engines.last].filter((x)=>x&&x.at>0).sort((a,b)=>b.at-a.at);
   const c=pick[0];
-  if(!c){l.innerHTML='<span class="rec-by">No graded call yet.</span>';return;}
+  if(!c){l.innerHTML='<span class="rec-by">No settled call yet.</span>';return;}
   const r=Number(c.r);const rTxt=Number.isFinite(r)?`<span class="${r>=0?'up':'dn'}" title="R = the result measured in units of the risk taken (entry to stop).">${r>=0?'+':''}${r.toFixed(2)}R</span>`:'';
   const path=typeof c.path==='string'&&c.path.startsWith('/feed/thesis/')?c.path:'/proof';
   const by=c.caller?`<span class="rec-who" title="by ${esc(c.caller)}">by ${esc(c.caller)}</span>`:'';const tag=c.engine?'<span class="rec-tag">STRATEGY</span>':'';
-  l.innerHTML=`<span class="rec-by"><span class="rec-when">Last graded &middot; ${esc(agoShort(c.at))} ago${by?' &middot; ':''}</span>${by}${tag}</span><span class="rec-what">${esc(c.symbol)} ${esc(c.direction)} &middot; ${c.outcome==='WIN'?'Win':'Loss'} ${rTxt}</span><a href="${APP}${esc(path)}">Check it &rarr;</a>`;
+  l.innerHTML=`<span class="rec-by"><span class="rec-when">Last closed &middot; ${esc(agoShort(c.at))} ago${by?' &middot; ':''}</span>${by}${tag}</span><span class="rec-what">${esc(c.symbol)} ${esc(c.direction)} &middot; ${c.outcome==='WIN'?'Win':'Loss'} ${rTxt}</span><a href="${APP}${esc(path)}">Check it &rarr;</a>`;
 }
 /* A failed refresh keeps the last good read on screen; only a first load that fails shows the dashes. */
 let recLoaded=false;
