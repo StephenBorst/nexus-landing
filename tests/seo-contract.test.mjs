@@ -32,6 +32,7 @@ test("root index.html matches the unified brand SEO contract", () => {
   assert.ok(html.includes(`<meta property="og:image:width" content="1200"/>`));
   assert.ok(html.includes(`<meta property="og:image:height" content="630"/>`));
   assert.ok(html.includes(`<meta property="og:image:alt" content="Nexus Trading Labs"/>`));
+  assert.ok(html.includes(`<meta name="twitter:image:alt" content="Nexus Trading Labs"/>`));
   assert.ok(html.includes(`<meta name="twitter:card" content="summary_large_image"/>`));
   assert.ok(html.includes(`<meta name="twitter:site" content="@nexustradinglab"/>`));
   assert.ok(html.includes(`<meta name="theme-color" content="#0a0a0b"/>`));
@@ -42,7 +43,11 @@ test("every shipped HTML page links unified OG card, X handle, manifest, theme-c
   for (const page of PAGES) {
     const html = read(page);
     assert.ok(html.includes(`content="${EXPECTED_OG}"`), `${page}: og/twitter image`);
+    assert.equal((html.match(/property="og:site_name"/g) || []).length, 1, `${page}: exactly one og:site_name`);
     assert.ok(html.includes(`content="Nexus Trading Labs"`), `${page}: og:site_name`);
+    const ogAlt = html.match(/<meta property="og:image:alt" content="([^"]+)"\/?>/)?.[1];
+    assert.ok(ogAlt, `${page}: og:image:alt`);
+    assert.ok(html.includes(`<meta name="twitter:image:alt" content="${ogAlt}"`), `${page}: twitter:image:alt matches og:image:alt`);
     assert.ok(html.includes(`content="@nexustradinglab"`), `${page}: twitter:site`);
     assert.ok(html.includes(`content="#0a0a0b"`), `${page}: theme-color`);
     assert.ok(html.includes(`href="/manifest.webmanifest"`), `${page}: manifest`);
@@ -58,6 +63,10 @@ test("JSON-LD is valid, includes Organization and WebApplication on root, and sa
   for (const page of PAGES) {
     const html = read(page);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(blocks.length >= 1, `${page}: has JSON-LD`);
+    if (page === "privacy.html") {
+      assert.ok(blocks.some((b) => b["@type"] === "WebPage"), "privacy.html has WebPage JSON-LD");
+    }
     if (page === "index.html") {
       const types = new Set(blocks.map((b) => b["@type"]));
       assert.ok(types.has("Organization"), "root has Organization");
