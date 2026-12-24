@@ -109,3 +109,13 @@ test("robots.txt and sitemap.xml are present and consistent", () => {
     assert.ok(sm.includes(`<loc>https://nexustradinglabs.com${loc}</loc>`), loc);
   }
 });
+
+test("security headers and security.txt are shipped", () => {
+  const h = read("_headers");
+  assert.match(h, /Content-Security-Policy: default-src 'self'/);
+  assert.match(h, /object-src 'none'/);
+  assert.match(h, /frame-ancestors 'self'/);
+  const sec = read(".well-known/security.txt");
+  assert.match(sec, /Contact: https:\/\/x\.com\/nexustradinglab/);
+  assert.match(sec, /Canonical: https:\/\/nexustradinglabs\.com\/.well-known\/security\.txt/);
+});
