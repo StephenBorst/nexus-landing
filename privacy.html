@@ -42,9 +42,9 @@
 <main>
 
   <h1>Privacy Policy — Nexus Trading Labs LLC</h1>
-  <p class="updated">Last updated: December 23, 2026</p>
+  <p class="updated">Last updated: December 24, 2026</p>
 
-  <p>Nexus is a non-custodial trading terminal. We never hold your funds, private keys, or seed phrases.</p>
+  <p>Nexus is a non-custodial trading terminal. We never hold your funds, your wallet’s private key, or your seed phrase. If you turn on a live agent or set up a trading key, we hold a separate key that can trade but can’t withdraw without your wallet’s signature (see below).</p>
 
   <h2>Data we collect</h2>
   <ul>
@@ -52,6 +52,8 @@
     <li><strong>Device identifiers</strong> — for app functionality.</li>
     <li><strong>Trade and deposit history</strong> — your trading activity within the app.</li>
     <li><strong>Trading theses you publish</strong> — shown publicly in the community feed.</li>
+    <li><strong>Sign-in details</strong> — if you sign in with email, Google, X or a passkey, Privy runs that sign-in and stores those details for us.</li>
+    <li><strong>IP address</strong> — used to limit abuse. For chart uploads and Arena sign-ups we store it for up to an hour. Our host, Cloudflare, also keeps technical logs for a limited time.</li>
   </ul>
 
   <h2>Data we store for you</h2>
@@ -59,15 +61,22 @@
   <ul>
     <li><strong>Private theses and notes</strong> — visible only to you once you sign with your wallet.</li>
     <li><strong>Profile</strong> — the display name and picture you choose.</li>
-    <li><strong>Social activity</strong> — your comments, likes and follows.</li>
+    <li><strong>Social activity</strong> — your comments, likes, follows and desks.</li>
     <li><strong>Phone alerts</strong> — if you turn them on, the push link for your device, so alerts reach it.</li>
     <li><strong>Telegram</strong> — if you link it, your Telegram chat ID, so alerts reach you there.</li>
+    <li><strong>Alerts and lists</strong> — the price alerts you set, the wallets you follow, and your notifications. Anyone who has your wallet address can see which wallets you follow.</li>
+    <li><strong>Trading agent</strong> — its settings, open position, trades and results, on paper or live. Anyone who has your wallet address can see these.</li>
+    <li><strong>Trading key</strong> — if you turn on a live agent or set up a trading key, an Orderly key that can place trades. We store it encrypted.</li>
+    <li><strong>PRO payments</strong> — the wallet, amount, token, transaction and end date. We never see a bank card.</li>
+    <li><strong>X account</strong> — if you claim your X handle, the link between it and your wallet. This is public.</li>
   </ul>
+  <p>Chart images you paste are stored for 30 days, and anyone with the link can open them. If you choose to share your open positions live, they are public while you share and disappear within about 6 minutes after you stop.</p>
   <p>Direct messages go over XMTP and are encrypted end to end. We don't store them.</p>
 
   <h2>Analytics</h2>
   <p>The trading engine comes from Orderly Network, and its software development kit (SDK) sends in-app trading events (for example, orders and deposits) to Amplitude. These events are tied to your wallet address and shared with Orderly. We have turned off automatic page-view and session tracking, and IP addresses are not stored with these events. Nothing is used for advertising.</p>
   <p>We also keep anonymous usage counts of our own pages: which buttons are clicked, which pages are opened, and whether a visit reaches a wallet connection or a first order. This uses a random ID stored on your device, with no wallet address and no personal details. Orders placed by a live agent are counted once per wallet under a one-way hash, never the address itself. Your browser's Do Not Track and Global Privacy Control settings turn it off.</p>
+  <p>If a page crashes, we count it: which page, the type of error, and which line of our own code failed. No error message, web address, wallet or ID is sent. The same two browser settings turn this off.</p>
 
   <h2>AI assistant</h2>
   <ul>
@@ -80,13 +89,22 @@
 
   <h2>Data we share</h2>
   <p>Trade and deposit events are sent to Orderly Network, the onchain trading infrastructure that executes your orders. Analytics events go to Orderly via Amplitude (see Analytics). PRO AI chats go to Bankr and Anthropic (see AI assistant). Your published theses are visible to other users in the feed.</p>
+  <p>Other services run parts of Nexus. Each gets only what its part needs, and follows its own privacy policy:</p>
+  <ul>
+    <li><strong>Hosting and storage</strong> — Cloudflare. Supabase stores the closed trades of live agents, with the wallet address. Those are public.</li>
+    <li><strong>Wallets and sign-in</strong> — Privy, WalletConnect and the wallet app you choose.</li>
+    <li><strong>Swaps and transfers between chains</strong> — 0x, Nordstern, Definitive (Flash), Jupiter, NEAR Intents and WOOFi. The one you use gets your wallet address and the trade.</li>
+    <li><strong>Messages and alerts</strong> — XMTP, Telegram, and your browser’s push service.</li>
+    <li><strong>Optional tools</strong> — Quotient (paid signals), MiroShark (simulations), Bankr (if you connect it), and FxTwitter (reads the X post you import).</li>
+    <li><strong>Prices, charts and blockchain data</strong> — your browser loads these directly from their providers, which can see your IP address, as any website can.</li>
+  </ul>
 
   <h2>Security</h2>
-  <p>All data is encrypted in transit (TLS).</p>
+  <p>All data is encrypted in transit (TLS). Trading keys are also encrypted where we store them.</p>
 
   <h2>Data deletion</h2>
-  <p>To delete your data, email <a href="mailto:nexustradinglabs@proton.me">nexustradinglabs@proton.me</a> with your wallet address. We’ll ask you to sign a short message with that wallet to prove it’s yours, then delete the data we store for you (private theses, notes, profile, comments, likes, follows, device links and Telegram link) within 30 days.</p>
-  <p>Some records can’t be deleted. Trades and deposits live on public blockchains. Published theses stay on the public record: they settle from public price. Data held by Orderly or Amplitude follows their own policies.</p>
+  <p>To delete your data, email <a href="mailto:nexustradinglabs@proton.me">nexustradinglabs@proton.me</a> with your wallet address. We’ll ask you to sign a short message with that wallet to prove it’s yours, then delete the data we store for you (private theses, notes, profile, comments, likes, follows, device links, Telegram link, X link, alerts, lists, agent settings and trading key) within 30 days. Close any open agent position first: once its key is deleted, the agent can’t manage it.</p>
+  <p>Some records can’t be deleted. Trades and deposits live on public blockchains. Published theses stay on the public record: they settle from public price. Closed trades of live agents stay on the public record too. We keep PRO payment records so one payment can’t be used twice. Data held by Orderly, Amplitude or another service above follows their own policies.</p>
 
   <footer>
     Nexus Trading Labs LLC · <a href="https://trade.nexustradinglabs.com">trade.nexustradinglabs.com</a>
