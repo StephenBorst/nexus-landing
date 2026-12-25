@@ -340,7 +340,7 @@
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nexus Trading Labs?", "acceptedAnswer": {"@type": "Answer", "text": "A perp and spot trading terminal built on Orderly Network. You can read the market, size a trade in The Nexus Thesis Engine, and run it yourself or hand it to an agent, with every call settled against public price."}}, {"@type": "Question", "name": "Do you ever hold my funds or keys?", "acceptedAnswer": {"@type": "Answer", "text": "Never. You trade from your own wallet. Settlement runs on Orderly’s on-chain infrastructure. An agent gets an order-only key. It can trade. It can never withdraw."}}, {"@type": "Question", "name": "Do I need an account or KYC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Connect a wallet. No sign-up. No KYC. The feed, the leaderboards and Wallet X-Ray are open before you connect."}}, {"@type": "Question", "name": "What does “settled from public price” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Every thesis and agent trade settles from public price. First touch of target vs stop. Nothing self-reported. The ledger is hash-chained. Anyone can recompute it."}}, {"@type": "Question", "name": "Can I try it without risking money?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper mode runs the full workflow and the agent on simulated fills. No funds at risk. Go live when you decide."}}, {"@type": "Question", "name": "Is the autonomous agent safe to run?", "acceptedAnswer": {"@type": "Answer", "text": "It trades your rules inside hard limits. A daily-loss cap. A max trades per day. A one-tap kill. Its key is order-only. Pause or stop it anytime. Start in paper."}}, {"@type": "Question", "name": "What is $NEXUS?", "acceptedAnswer": {"@type": "Answer", "text": "A community token on Base. It pays for Nexus data and PRO. Holding it unlocks access. No yield. No revenue share. No dividends. PRO is a software subscription. $NEXUS is not an investment."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nexus Trading Labs?", "acceptedAnswer": {"@type": "Answer", "text": "A perp and spot trading terminal built on Orderly Network. You can read the market, size a trade in The Nexus Thesis Engine, and run it yourself or hand it to an agent, with every call settled against public price."}}, {"@type": "Question", "name": "Do you ever hold my funds or keys?", "acceptedAnswer": {"@type": "Answer", "text": "Never. You trade directly from your own wallet, with settlement running on Orderly's on-chain infrastructure. If you use an agent, it only gets an order-only key, it can place trades, never withdraw."}}, {"@type": "Question", "name": "Do I need an account or KYC?", "acceptedAnswer": {"@type": "Answer", "text": "No sign-up and no KYC, just connect a wallet when you're ready to trade. You can browse the feed, leaderboards, and Wallet X-Ray before you connect."}}, {"@type": "Question", "name": "What does “settled from public price” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Every thesis and agent trade settles against public market price based on whichever hits first, target or stop, with nothing self-reported. The ledger is hash-chained so anyone can recompute and verify it."}}, {"@type": "Question", "name": "Can I try it without risking money?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper mode runs the full workflow and the agent on simulated fills with no funds at risk, so you can go live whenever you're ready."}}, {"@type": "Question", "name": "Is the autonomous agent safe to run?", "acceptedAnswer": {"@type": "Answer", "text": "It trades your rules inside hard limits you set, including a daily-loss cap, a max number of trades per day, and a one-tap kill switch. Its key is order-only, you can pause or stop it anytime, and you can start in paper mode first."}}, {"@type": "Question", "name": "What is $NEXUS?", "acceptedAnswer": {"@type": "Answer", "text": "A community token on Base used to pay for Nexus data and PRO, or held to unlock access. There is no yield, no revenue share, and no dividends, PRO is a software subscription, and $NEXUS is not an investment."}}]}
   </script>
   <!-- Favicons: white mark on solid black so it stays visible on white search badges (mirrors nexus#658). -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="any">
@@ -566,27 +566,27 @@
       </details>
       <details class="faq-item">
         <summary class="faq-q">Do you ever hold my funds or keys?</summary>
-        <p class="faq-a">Never. You trade from your own wallet. Settlement runs on Orderly&rsquo;s on-chain infrastructure. An agent gets an <strong style="color:var(--text)">order-only key</strong>. It can trade. It can never withdraw.</p>
+        <p class="faq-a">Never. You trade directly from your own wallet, with settlement running on Orderly&rsquo;s on-chain infrastructure. If you use an agent, it only gets an <strong style="color:var(--text)">order-only key</strong>, it can place trades, never withdraw.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Do I need an account or KYC?</summary>
-        <p class="faq-a">No. Connect a wallet. No sign-up. No KYC. The feed, the leaderboards and Wallet X-Ray are open before you connect.</p>
+        <p class="faq-a">No sign-up and no KYC, just connect a wallet when you're ready to trade. You can browse the feed, leaderboards, and Wallet X-Ray before you connect.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What does &ldquo;settled from public price&rdquo; mean?</summary>
-        <p class="faq-a">Every thesis and agent trade settles from public price. First touch of target vs stop. Nothing self-reported. The ledger is hash-chained. Anyone can recompute it. <a class="faq-more" href="/grading">How calls settle &rarr;</a></p>
+        <p class="faq-a">Every thesis and agent trade settles against public market price based on whichever hits first, target or stop, with nothing self-reported. The ledger is hash-chained so anyone can recompute and verify it. <a class="faq-more" href="/grading">How calls settle &rarr;</a></p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Can I try it without risking money?</summary>
-        <p class="faq-a">Yes. Paper mode runs the full workflow and the agent on simulated fills. No funds at risk. Go live when you decide. <a class="faq-more" href="/paper">Paper mode &rarr;</a></p>
+        <p class="faq-a">Yes. Paper mode runs the full workflow and the agent on simulated fills with no funds at risk, so you can go live whenever you're ready. <a class="faq-more" href="/paper">Paper mode &rarr;</a></p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Is the autonomous agent safe to run?</summary>
-        <p class="faq-a">It trades your rules inside hard limits. A daily-loss cap. A max trades per day. A one-tap kill. Its key is order-only. Pause or stop it anytime. Start in paper. <a class="faq-more" href="/agent-safety">Agent safety &rarr;</a></p>
+        <p class="faq-a">It trades your rules inside hard limits you set, including a daily-loss cap, a max number of trades per day, and a one-tap kill switch. Its key is order-only, you can pause or stop it anytime, and you can start in paper mode first. <a class="faq-more" href="/agent-safety">Agent safety &rarr;</a></p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What is $NEXUS?</summary>
-        <p class="faq-a">A community token on Base. It pays for Nexus data and PRO. Holding it unlocks access. No yield. No revenue share. No dividends. PRO is a software subscription. $NEXUS is not an investment.</p>
+        <p class="faq-a">A community token on Base used to pay for Nexus data and PRO, or held to unlock access. There is no yield, no revenue share, and no dividends, PRO is a software subscription, and $NEXUS is not an investment.</p>
       </details>
     </div>
   </div>
