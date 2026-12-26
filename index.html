@@ -91,8 +91,9 @@
     .rec-paper{font-size:12px;line-height:16px;color:var(--text)}
     .rec-paper:empty{display:none}
     #record .stats-grid{grid-template-columns:1fr 1fr}
+    #record .stats-grid.solo{grid-template-columns:1fr}
     #record .stat-cell{border-bottom:none}
-    #record .stat-cell:nth-child(2){border-right:none}
+    #record .stat-cell:nth-child(2),#record .stats-grid.solo .stat-cell{border-right:none}
     #record .stat-label,#record .stat-value{white-space:nowrap}
     .rec-cellsub{margin-top:4px;min-height:16px;font-size:11px;line-height:16px;color:var(--fog)}
     #record .rec-last{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;align-content:center;min-height:64px;padding:12px 20px}
@@ -393,8 +394,8 @@
         <span class="rec-sub" id="rec-sub">People and strategies, counted apart.</span>
         <span class="rec-paper" id="rec-paper"></span>
       </a>
-      <div class="stats-grid">
-        <div class="stat-cell">
+      <div class="stats-grid" id="rec-stats-grid">
+        <div class="stat-cell" id="rec-people-cell">
           <div class="stat-label">People</div>
           <div class="stat-value" id="rec-people-open"><span class="skel" style="width:40px;height:20px"></span></div>
           <div class="rec-cellsub" id="rec-people-graded"></div>
@@ -712,10 +713,13 @@ function agoShort(at){const ms=Math.max(0,Date.now()-Number(at));if(ms<3600000)r
 function setText(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
 function gradedText(b){return b.gradedWeek===0&&b.last&&b.last.at>0?'last closed '+agoShort(b.last.at)+' ago':b.gradedWeek+' closed this week';}
 const validBlock=(b)=>!!b&&Number.isFinite(b.open)&&Number.isFinite(b.gradedWeek);
+const hasAny=(b)=>!!b&&(b.open>0||b.gradedWeek>0||!!(b.last&&Number(b.last.at)>0));
+const showPeople=(p)=>validBlock(p)&&(p.open>0||p.gradedWeek>0||!hasAny(p.engines));
+function setPeopleShown(show){const c=document.getElementById('rec-people-cell');if(c)c.hidden=!show;const g=document.getElementById('rec-stats-grid');if(g)g.classList.toggle('solo',!show);}
 function renderRecord(p){
   const ok=p&&p.ok&&validBlock(p)&&validBlock(p.engines);
   const live=document.getElementById('rec-live');if(live)live.style.visibility=ok?'':'hidden';
-  if(!ok){setText('rec-title','');setText('rec-paper','');setText('rec-sub','Live counts are unavailable right now.');['rec-people-open','rec-engines-open'].forEach(id=>setText(id,'—'));['rec-people-graded','rec-engines-graded'].forEach(id=>setText(id,''));
+  if(!ok){setPeopleShown(true);setText('rec-title','');setText('rec-paper','');setText('rec-sub','Live counts are unavailable right now.');['rec-people-open','rec-engines-open'].forEach(id=>setText(id,'—'));['rec-people-graded','rec-engines-graded'].forEach(id=>setText(id,''));
     const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="rec-by">Record unavailable right now.</span>';return;}
   const h=p.headline;setText('rec-title',h&&h.title?h.title:'');setText('rec-sub',h&&h.sub?h.sub:'People and strategies, counted apart.');
   // A live strategy's paper trade count (pulse `signals`), never a paper P&L. Only one the headline names (h.axes): the
@@ -729,7 +733,8 @@ function renderRecord(p){
   const sh=document.getElementById('rec-share');
   if(sh){const day=new Date().toISOString().slice(0,10);const url='https://og.nexustradinglabs.com/share/record?v='+day;
     sh.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('The record. Every call settled from public price. Losses stay up.')+'&url='+encodeURIComponent(url);sh.style.visibility='';}
-  setText('rec-people-open',p.open+' open');setText('rec-people-graded',gradedText(p));
+  const sp=showPeople(p);setPeopleShown(sp);
+  setText('rec-people-open',sp?p.open+' open':'');setText('rec-people-graded',sp?gradedText(p):'');
   setText('rec-engines-open',p.engines.open+' open');setText('rec-engines-graded',gradedText(p.engines));
   const l=document.getElementById('rec-last');if(!l)return;
   const pick=[p.last,p.engines.last].filter((x)=>x&&x.at>0).sort((a,b)=>b.at-a.at);
