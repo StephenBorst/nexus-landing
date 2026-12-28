@@ -35,7 +35,7 @@ test("root index.html matches the unified brand SEO contract", () => {
   assert.ok(html.includes(`<meta name="twitter:image:alt" content="Nexus Trading Labs"/>`));
   assert.ok(html.includes(`<meta name="twitter:card" content="summary_large_image"/>`));
   assert.ok(html.includes(`<meta name="twitter:site" content="@nexustradinglab"/>`));
-  assert.ok(html.includes(`<meta name="theme-color" content="#0a0a0b"/>`));
+  assert.ok(html.includes(`<meta name="theme-color" content="#050608"/>`));
   assert.ok(html.includes(`<link rel="manifest" href="/manifest.webmanifest"/>`));
 });
 
@@ -49,7 +49,7 @@ test("every shipped HTML page links unified OG card, X handle, manifest, theme-c
     assert.ok(ogAlt, `${page}: og:image:alt`);
     assert.ok(html.includes(`<meta name="twitter:image:alt" content="${ogAlt}"`), `${page}: twitter:image:alt matches og:image:alt`);
     assert.ok(html.includes(`content="@nexustradinglab"`), `${page}: twitter:site`);
-    assert.ok(html.includes(`content="#0a0a0b"`), `${page}: theme-color`);
+    assert.ok(html.includes(`content="#050608"`), `${page}: theme-color`);
     assert.ok(html.includes(`href="/manifest.webmanifest"`), `${page}: manifest`);
     for (const icon of ["/favicon.ico?v=4", "/favicon-48x48.png?v=4", "/favicon-192x192.png?v=4", "/favicon.svg?v=4", "/apple-touch-icon.png?v=4"]) {
       assert.ok(html.includes(`href="${icon}"`), `${page}: ${icon}`);
@@ -90,8 +90,8 @@ test("manifest.webmanifest, og-v2.png, and all icon PNGs exist with expected dim
   assert.equal(read("manifest.json"), read("manifest.webmanifest"), "manifest.json and manifest.webmanifest match");
   assert.equal(manifest.name, "Nexus Trading Labs");
   assert.equal(manifest.description, EXPECTED_DESC);
-  assert.equal(manifest.background_color, "#0a0a0b");
-  assert.equal(manifest.theme_color, "#0a0a0b");
+  assert.equal(manifest.background_color, "#050608");
+  assert.equal(manifest.theme_color, "#050608");
   assert.deepEqual(pngSize(readBin("og-v2.png")), [1200, 630]);
   assert.deepEqual(pngSize(readBin("apple-touch-icon.png")), [180, 180]);
   assert.deepEqual(pngSize(readBin("icon-192.png")), [192, 192]);
