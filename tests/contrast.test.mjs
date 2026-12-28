@@ -7,7 +7,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const read = (f) => readFileSync(`${ROOT}${f}`, "utf8");
 const html = read("index.html");
 const sharedCss = read("obsidian-mercury.css");
-const PAGES = ["index.html", "grading.html", "paper.html", "agent-safety.html", "privacy.html"];
+const PAGES = ["index.html", "settlement.html", "paper.html", "agent-safety.html", "privacy.html"];
 
 const token = (n) => sharedCss.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))[1];
 const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)

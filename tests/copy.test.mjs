@@ -38,13 +38,13 @@ test("copy is checked where people read it; URLs, paths, field names, and IDs ar
     assert.ok(wordHits(s, f).length >= 1, `${f}: ${s}`);
   }
   for (const [f, s] of [
-    ["a.html", '<a href="/grading">How calls settle</a>'],
+    ["a.html", '<a href="/settlement">How calls settle</a>'],
     ["a.html", '<div id="rec-people-graded"></div>'],
     ["a.html", "<script>const x = b.gradedWeek + ' closed this week';</script>"],
     ["a.html", "<script>// gradedWeek is the API wire field</script>"],
-    ["a.txt", "See https://nexustradinglabs.com/grading and https://bankr.bot/skills/nexus-trading-labs"],
+    ["a.txt", "See https://nexustradinglabs.com/settlement and https://bankr.bot/skills/nexus-trading-labs"],
     ["a.txt", "Use `grade` or fade_grade in JSON."],
-    ["a.xml", "<loc>https://nexustradinglabs.com/grading</loc>"],
+    ["a.xml", "<loc>https://nexustradinglabs.com/settlement</loc>"],
   ]) {
     assert.equal(wordHits(s, f).length, 0, `${f}: ${s}`);
   }
