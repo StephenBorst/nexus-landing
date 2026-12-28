@@ -1,7 +1,7 @@
 /* Shared Obsidian Mercury design tokens, metallic pill CTAs, and standalone subpage shell.
    Pill values mirror StephenBorst/nexus (app/styles/index.css: .nx-pill-silver, --nx-dur, --nx-ease).
    Self-hosted Manrope + IBM Plex Mono, zero external requests, zero JS. */
-@font-face{font-family:Manrope;src:url(/fonts/Manrope-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(/fonts/Manrope-Medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:Manrope;src:url(/fonts/Manrope-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Manrope;src:url(/fonts/Manrope-Bold.woff2) format("woff2");font-weight:700 800;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(/fonts/IBMPlexMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -20,6 +20,10 @@
   --muted:#868690;
   --red:#f7525f;
   --green:#3ecf8e;
+  /* Amber is caution only, never the brand: --amber for a live-money fault,
+     --amber-soft for a routine watch state (brand.md rule 4). */
+  --amber:#fbbf24;
+  --amber-soft:#e0a458;
   --brand:#ededf0;
   --nx-dur:170ms;
   --nx-ease:cubic-bezier(0.4,0,0.2,1);
@@ -112,7 +116,7 @@
 }
 .nx-pill-nav:hover::before{opacity:1;filter:brightness(1.25)}
 
-/* Obsidian card surface: smoked glass with a lit top edge (nexus app/styles/index.css .nx-obsidian, on this page's tokens).
+/* Obsidian card surface: dense obsidian with a lit top edge (nexus app/styles/index.css .nx-obsidian, on this page's tokens).
    The .card form wins over the home page's inline .card rule, which loads after this file. */
 .nx-obsidian,.card.nx-obsidian{
   background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0) 38%),linear-gradient(180deg,rgba(0,0,0,0.22),rgba(0,0,0,0.22)),var(--bg2);
@@ -122,7 +126,7 @@
 }
 a.card.nx-obsidian:hover{border-color:var(--border-strong)}
 
-/* Standalone subpage shell (/grading, /paper, /agent-safety, /privacy). */
+/* Standalone subpage shell (/settlement, /paper, /agent-safety, /privacy). */
 body.nx-subpage{
   margin:0;
   position:relative;
@@ -159,7 +163,7 @@ body.nx-subpage::before{
   height:60px;
   padding:0 max(20px,calc((100% - 1080px) / 2));
   border-bottom:1px solid var(--border);
-  background:rgba(8,10,14,0.9);
+  background:rgba(10,10,11,0.9);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
@@ -179,7 +183,7 @@ body.nx-subpage::before{
   flex-shrink:0;
 }
 .nx-subnav-brand img{width:24px;height:30px;display:block;flex-shrink:0}
-.nx-subnav-brand:hover{color:#fff}
+.nx-subnav-brand:hover{color:var(--text)}
 .nx-subnav-brand:focus-visible{outline:2px solid var(--fog);outline-offset:2px;border-radius:6px}
 @media(max-width:480px){
   .nx-subnav-brand span{display:none}

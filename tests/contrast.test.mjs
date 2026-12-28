@@ -43,12 +43,9 @@ test("every shipped HTML page loads shared obsidian-mercury.css with no --muted 
   }
 });
 
-test("--accent-dim colours text nowhere that is drawn", () => {
-  // Unused leftovers in the stylesheet, on no element of the page.
-  const unused = ["market-lev", "card-tag", "card-num", "td-lev"];
-  for (const c of unused) assert.ok(!html.includes(`class="${c}"`), c);
+test("--accent-dim colours no text (it is a hairline tone, below text contrast)", () => {
   const rules = [...html.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /(?<![-\w])color:var\(--accent-dim\)/.test(m[2])).map((m) => m[1].trim());
-  assert.deepEqual(rules.filter((s) => !unused.some((c) => s === `.${c}`)), []);
+  assert.deepEqual(rules, []);
   assert.doesNotMatch(html, /style="[^"]*[;"]color:var\(--accent-dim\)/);
 });
 

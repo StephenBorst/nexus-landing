@@ -24,9 +24,6 @@
   <meta name="twitter:description" content="Perp and spot trading terminal with an open public paper Lab. Raw trade records, no hype."/>
   <meta name="twitter:image" content="https://nexustradinglabs.com/og-v2.png"/>
   <meta name="twitter:image:alt" content="Nexus Trading Labs"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/obsidian-mercury.css"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +32,7 @@
     html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:60px} /* 60px = the fixed nav: a #section lands under it, not behind it */
     #top{scroll-margin-top:36px} /* + the ticker above the hero = the very top */
     body{background:var(--bg);color:var(--text);font-family:var(--mono);line-height:1.3;overflow-x:hidden;max-width:100vw}
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:20px;padding:0 max(48px,calc((100% - 1080px) / 2));height:60px;border-bottom:1px solid var(--border);background:rgba(8,10,14,0.9);backdrop-filter:blur(12px)}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:20px;padding:0 max(48px,calc((100% - 1080px) / 2));height:60px;border-bottom:1px solid var(--border);background:rgba(10,10,11,0.9);backdrop-filter:blur(12px)}
     .nav-logo img{width:26px;height:32px;display:block}
     .nav-logo{display:flex;align-items:center;min-width:44px;min-height:44px;justify-self:start;flex-shrink:0;white-space:nowrap;font-family:var(--sans);font-weight:800;font-size:20px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);text-decoration:none}
     .nav-links{display:flex;gap:28px;list-style:none;flex-wrap:nowrap}
@@ -53,11 +50,11 @@
     .ticker-item .price{color:var(--muted);min-width:7ch}
     .ticker-item .chg{min-width:6ch}
     .up{color:var(--green)}
+    .warn{color:var(--amber-soft)}
     .dn{color:var(--red)}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker{overflow-x:auto;scrollbar-width:none}.ticker-track,.live-dot::before{animation:none}}
     @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
     .hero{min-height:clamp(460px,calc(100vh - 320px),540px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-inline:max(80px,calc((100% - 1080px) / 2));position:relative}
-    .hero::before{display:none}
     .hero-left{padding:48px 48px 48px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
     .hero-label{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
     h1{font-family:var(--sans);font-size:clamp(40px,4.6vw,62px);font-weight:600;line-height:1.08;letter-spacing:-0.015em;margin-bottom:20px;color:var(--text)}
@@ -73,8 +70,8 @@
     .stats-header{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;padding:14px 20px 12px;border-bottom:1px solid var(--border)}
     .rec-name{font-family:var(--sans);font-size:14px;font-weight:700;line-height:18px;color:var(--text)}
     .rec-rule{grid-column:1/-1;font-size:11px;line-height:16px;color:var(--muted)}
-    .live-dot{font-size:10px;color:var(--brand)}
-    .live-dot::before{content:'';display:inline-block;vertical-align:1px;margin-right:6px;width:6px;height:6px;border-radius:50%;background:var(--brand);animation:pulse 2s infinite}
+    .live-dot{font-size:10px;color:var(--green)}
+    .live-dot::before{content:'';display:inline-block;vertical-align:1px;margin-right:6px;width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
     .stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
     .stat-cell{padding:16px 20px;border-right:1px solid var(--border)}
@@ -121,10 +118,6 @@
     .mk-loading #stat-mkts{min-width:4ch}
     .mk-loading b{display:inline-block;min-width:6ch;height:9px;line-height:9px;vertical-align:baseline;border-radius:3px;color:transparent;overflow:hidden;background:linear-gradient(90deg,#17171a 25%,#242428 50%,#17171a 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite}
     @media(prefers-reduced-motion:reduce){.skel,.mk-loading b{animation:none}}
-    /* Scroll-reveal — subtle fade + rise as sections enter view */
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-    .reveal.in{opacity:1;transform:none}
-    @media(prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1;transform:none;transition:none}}
     /* Silk light — the brand atmosphere (same layers as the app's boot screen): a diagonal
        ribbon of bone light (wide sheen, tapered core, short hairline edge), a faint lower
        ribbon, corner glows, fine grain. Gradients only (no blur filters); only transform and
@@ -148,15 +141,12 @@
     @media(max-width:900px){.hero .nx-silk{top:-15vmax;bottom:15vmax}.hero .nx-atmos .nx-edge{display:none}}
     .market-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border);font-size:12px}
     .market-row:last-child{border-bottom:none}
-    .market-name{color:var(--text);font-weight:500}
-    .market-lev{font-size:10px;color:var(--accent-dim);background:rgba(255,255,255,0.08);padding:2px 6px}
     .section{padding:72px 80px}
     .section-alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
     .section-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:12px}
     .section-label::after{content:'';width:60px;height:1px;background:var(--accent-dim)}
     .section-title{font-family:var(--sans);font-size:clamp(27px,2.8vw,40px);font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-bottom:28px;max-width:600px;color:var(--text)}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     /* The terminal: four core cards (2x2, one column on a phone), then every other tool as one card of rows. */
     .grid-core{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
     .grid-core>.card{display:flex;flex-direction:column;align-items:flex-start;padding:24px 28px;text-decoration:none}
@@ -182,28 +172,10 @@
     .proof-actions{margin-bottom:0}
     .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:28px;position:relative;transition:border-color 0.2s,transform 0.2s}
     .card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
-    .card-icon{display:flex;align-items:center;margin-bottom:20px;font-size:22px;color:var(--fog)}
-    .card-tag{position:absolute;top:20px;right:20px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-dim);border:1px solid var(--border);padding:3px 8px}
     .card-title{font-family:var(--sans);font-size:18px;font-weight:700;margin-bottom:10px;color:var(--text)}
     .card-desc{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--fog)}
     .card-link{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 -14px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);text-decoration:none}
-    .card-link:hover{color:#ffffff}
-    .card-num{font-family:var(--sans);font-size:40px;font-weight:800;color:var(--accent-dim);margin-bottom:12px}
-    .markets-strip{padding:0 80px 100px}
-    .markets-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
-    .markets-table th{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);padding:14px 20px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg2);font-weight:400}
-    .markets-table td{padding:14px 20px;font-size:13px;border-bottom:1px solid var(--border)}
-    .markets-table tr:last-child td{border-bottom:none}
-    .markets-table tr:hover td{background:rgba(255,255,255,0.02)}
-    .td-sym{display:flex;align-items:center;gap:10px}
-    .sym-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-dim)}
-    .td-lev{color:var(--accent-dim);font-size:11px}
-    .td-m{color:var(--muted)}
-    .nx-strip{padding:14px 48px}
-    .cta-wrap{margin:0 80px 100px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:80px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;position:relative;overflow:hidden}
-    .cta-wrap::before{content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.06) 0%,transparent 70%);pointer-events:none}
-    .cta-title{font-family:var(--sans);font-size:clamp(24px,2.5vw,36px);font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-bottom:14px;color:var(--text)}
-    .cta-sub{font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.6}
+    .card-link:hover{color:var(--text)}
     .center{text-align:center;margin-top:40px}
     footer{border-top:1px solid var(--border);padding:56px max(80px,calc((100% - 1080px) / 2)) 32px}
     .footer-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:40px}
@@ -229,8 +201,8 @@
     /* Trust callout strip */
     .trust-callout{display:flex;align-items:flex-start;gap:14px;border:1px solid var(--border);background:var(--bg2);border-radius:18px;padding:18px 24px;margin-bottom:32px;font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted)}
     .trust-callout strong{color:var(--text);font-weight:600}
-    /* Leaderboard badge */
-    .tag-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fog);border:1px solid var(--border);padding:4px 10px;margin-bottom:8px;border-radius:9999px}
+    /* Leaderboard label */
+    .tag-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fog);border:1px solid var(--border);padding:4px 10px;margin-bottom:8px;border-radius:9999px}
     /* FAQ — stacked Q&A rows in the card material */
     .faq-list{border:1px solid var(--border);border-radius:18px;overflow:hidden}
     .faq-item{border-bottom:1px solid var(--border);background:var(--bg2)}
@@ -243,7 +215,7 @@
     .faq-q:focus-visible{outline:2px solid var(--fog);outline-offset:-2px}
     .faq-a{font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--fog);padding:0 30px 24px;max-width:760px}
     .faq-a a{color:var(--accent);text-decoration:none}
-    .faq-a a:hover{color:#fff}
+    .faq-a a:hover{color:var(--text)}
     .faq-a a.faq-more{white-space:nowrap}
     @media(max-width:900px){
       .faq-q{padding:18px 20px}
@@ -255,12 +227,7 @@
       .hero-right{padding:0 24px 60px}
       .stats-panel{max-width:100%}
       .section,.section-alt{padding:60px 24px}
-      .grid3,.grid2{grid-template-columns:1fr}
-      .markets-strip{padding:0 24px 60px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-      .markets-table{min-width:560px}
-      .markets-table th,.markets-table td{padding:12px 12px;font-size:12px}
-      .nx-strip{padding:14px 24px;gap:14px 18px}
-      .cta-wrap{margin:0 24px 60px;padding:40px 28px;grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
       footer{padding:48px 24px 28px}
       .footer-top{grid-template-columns:1fr 1fr;gap:32px 20px}
       .footer-brand{grid-column:1 / -1;max-width:100%}
@@ -269,7 +236,7 @@
       .section,.section-alt{padding:40px 20px}
       .section-title{margin-bottom:20px}
       .lab-intro{margin-bottom:22px;font-size:14px}
-      .grid3,.grid2,.grid-core{gap:10px}
+      .grid3,.grid-core{gap:10px}
       .grid-core{grid-template-columns:1fr;margin-bottom:10px}
       .card{padding:22px 20px}
       .grid-core>.card{padding:18px 18px 16px}
@@ -281,8 +248,6 @@
       .pro-head{padding-bottom:16px}
       .pro-list{grid-template-columns:1fr;gap:12px;padding:16px 0}
       .pro-terms{padding-top:14px}
-      .card-num{font-size:32px;margin-bottom:8px}
-      .card-icon{margin-bottom:14px}
       .card-link{margin:2px 0 -14px}
       .btn-primary{padding:11px 23px}
       .hero-left{padding:32px 20px 24px}
@@ -431,11 +396,11 @@
     <!-- Public X Calls & Verified Leaderboard Callout -->
     <div style="border:1px solid var(--border);border-radius:18px;background:var(--bg2);padding:28px 24px;margin:32px 0 36px;max-width:820px;box-sizing:border-box">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
-        <span class="tag-badge" style="margin-bottom:0">Verified X leaderboard</span>
+        <span class="tag-label" style="margin-bottom:0">Verified X leaderboard</span>
         <span style="font-family:var(--mono);font-size:11px;color:var(--fog);letter-spacing:0.04em">PUBLIC RECORD</span>
       </div>
       <h3 style="font-family:var(--sans);font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.25;letter-spacing:-0.015em;color:var(--text);margin-bottom:12px">
-        Paste an X call. Track how it settles.
+        Paste an X call. Track how it settles
       </h3>
       <p style="font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--fog);margin-bottom:20px">
         Three steps. Every call is tracked from the moment it is posted on Nexus, never from the X post&rsquo;s time.
@@ -695,7 +660,7 @@ let painted=false;
 // a later successful refresh restores everything. Last-good survives across refreshes
 // because a failed refresh returns without clearing already-rendered rows.
 let loaded=false;
-function failSoft(){const ln=document.getElementById('mk-line');if(ln)ln.classList.remove('mk-loading');const tk=document.getElementById('ticker-track');if(tk){tk.classList.remove('is-skel');tk.removeAttribute('aria-busy');tk.style.animation='none';tk.innerHTML='<div class="ticker-item"><span class="sym" style="color:var(--muted)">Live market data temporarily unavailable</span></div>';}['stat-vol','stat-oi','stat-mkts'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});}
+function failSoft(){const ln=document.getElementById('mk-line');if(ln)ln.classList.remove('mk-loading');const tk=document.getElementById('ticker-track');if(tk){tk.classList.remove('is-skel');tk.removeAttribute('aria-busy');tk.style.animation='none';tk.innerHTML='<div class="ticker-item"><span class="sym warn">Live market data temporarily unavailable</span></div>';}['stat-vol','stat-oi','stat-mkts'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});}
 let quickTries=0;
 async function refresh(){const ms=await fetchData();if(Object.keys(LEV).length===0)fetchLeverage();if(!ms.length){if(!loaded){if(quickTries<2){quickTries++;setTimeout(refresh,2000*quickTries);return;}if(!painted)failSoft();}return;}quickTries=0;loaded=true;painted=true;ms.sort((a,b)=>(parseFloat(b['24h_amount'])||0)-(parseFloat(a['24h_amount'])||0));renderTicker(ms);renderStats(ms);}
 refresh();setInterval(refresh,30000);
@@ -718,7 +683,7 @@ function renderRecord(p){
   const ok=p&&p.ok&&validBlock(p)&&validBlock(p.engines);
   const live=document.getElementById('rec-live');if(live)live.style.visibility=ok?'':'hidden';
   if(!ok){setPeopleShown(true);setText('rec-title','');setText('rec-paper','');setText('rec-sub','Live counts are unavailable right now.');['rec-people-open','rec-engines-open'].forEach(id=>setText(id,'—'));['rec-people-graded','rec-engines-graded'].forEach(id=>setText(id,''));
-    const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="rec-by">Record unavailable right now.</span>';return;}
+    const l=document.getElementById('rec-last');if(l)l.innerHTML='<span class="rec-by warn">Record unavailable right now.</span>';return;}
   const h=p.headline;setText('rec-title',h&&h.title?h.title:'');setText('rec-sub',h&&h.sub?h.sub:'People and strategies, counted apart.');
   // A live strategy's paper trade count (pulse `signals`), never a paper P&L. Only one the headline names (h.axes): the
   // app's liveSignals rule, app/lib/signalProgress.mjs. `cleared` is the wire's old field name; since 2026-12-23 it means
@@ -739,9 +704,11 @@ function renderRecord(p){
   const c=pick[0];
   if(!c){l.innerHTML='<span class="rec-by">No settled call yet.</span>';return;}
   const r=Number(c.r);const rTxt=Number.isFinite(r)?`<span class="${r>=0?'up':'dn'}" title="R = the result measured in units of the risk taken (entry to stop).">${r>=0?'+':''}${r.toFixed(2)}R</span>`:'';
+  const dir=String(c.direction||'').toUpperCase();const dirHtml=dir==='LONG'||dir==='SHORT'?`<span class="${dir==='LONG'?'up':'dn'}">${dir}</span>`:esc(c.direction);
+  const outHtml=`<span class="${c.outcome==='WIN'?'up':'dn'}">${c.outcome==='WIN'?'Win':'Loss'}</span>`;
   const path=typeof c.path==='string'&&c.path.startsWith('/feed/thesis/')?c.path:'/proof';
   const by=c.caller?`<span class="rec-who" title="by ${esc(c.caller)}">by ${esc(c.caller)}</span>`:'';const tag=c.engine?'<span class="rec-tag">STRATEGY</span>':'';
-  l.innerHTML=`<span class="rec-by"><span class="rec-when">Last closed &middot; ${esc(agoShort(c.at))} ago${by?' &middot; ':''}</span>${by}${tag}</span><span class="rec-what">${esc(c.symbol)} ${esc(c.direction)} &middot; ${c.outcome==='WIN'?'Win':'Loss'} ${rTxt}</span><a href="${APP}${esc(path)}">Check it</a>`;
+  l.innerHTML=`<span class="rec-by"><span class="rec-when">Last closed &middot; ${esc(agoShort(c.at))} ago${by?' &middot; ':''}</span>${by}${tag}</span><span class="rec-what">${esc(c.symbol)} ${dirHtml} &middot; ${outHtml} ${rTxt}</span><a href="${APP}${esc(path)}">Check it</a>`;
 }
 /* A failed refresh keeps the last good read on screen; only a first load that fails shows the dashes. */
 let recLoaded=false;
