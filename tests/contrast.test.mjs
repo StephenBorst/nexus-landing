@@ -24,7 +24,7 @@ test("text, fog and muted clear 4.5:1 on --bg and --bg2, in that order of bright
 });
 
 test("the surfaces stay obsidian", () => {
-  assert.equal(token("bg"), "#0a0a0b");
+  assert.equal(token("bg"), "#050608");
   assert.equal(token("bg2"), "#141416");
 });
 
