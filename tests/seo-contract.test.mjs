@@ -9,7 +9,7 @@ const read = (f) => readFileSync(`${ROOT}${f}`, "utf8");
 const readBin = (f) => readFileSync(`${ROOT}${f}`);
 
 const EXPECTED_DESC = "Perp and spot trading terminal with an open public paper Lab. Raw trade records, no hype.";
-const EXPECTED_OG = "https://nexustradinglabs.com/og-v2.png";
+const EXPECTED_OG = "https://nexustradinglabs.com/og-v3.png";
 const EXPECTED_X = "https://x.com/nexustradinglab";
 const PAGES = ["index.html", "agent-safety.html", "settlement.html", "paper.html", "privacy.html"];
 
@@ -55,6 +55,7 @@ test("every shipped HTML page links unified OG card, X handle, manifest, theme-c
       assert.ok(html.includes(`href="${icon}"`), `${page}: ${icon}`);
     }
     assert.doesNotMatch(html, /og-landing\.png/i, `${page}: no stale og-landing.png`);
+    assert.doesNotMatch(html, /og-v2\.png/i, `${page}: no stale og-v2.png (waves card retired)`);
     assert.doesNotMatch(html, /discord\.gg|discord\.com|t\.me\//i, `${page}: no Discord/Telegram invite links`);
   }
 });
@@ -85,14 +86,14 @@ test("JSON-LD is valid, includes Organization and WebApplication on root, and sa
   }
 });
 
-test("manifest.webmanifest, og-v2.png, and all icon PNGs exist with expected dimensions and dark theme", () => {
+test("manifest.webmanifest, og-v3.png, and all icon PNGs exist with expected dimensions and dark theme", () => {
   const manifest = JSON.parse(read("manifest.webmanifest"));
   assert.equal(read("manifest.json"), read("manifest.webmanifest"), "manifest.json and manifest.webmanifest match");
   assert.equal(manifest.name, "Nexus Trading Labs");
   assert.equal(manifest.description, EXPECTED_DESC);
   assert.equal(manifest.background_color, "#050608");
   assert.equal(manifest.theme_color, "#050608");
-  assert.deepEqual(pngSize(readBin("og-v2.png")), [1200, 630]);
+  assert.deepEqual(pngSize(readBin("og-v3.png")), [1200, 630]);
   assert.deepEqual(pngSize(readBin("apple-touch-icon.png")), [180, 180]);
   assert.deepEqual(pngSize(readBin("icon-192.png")), [192, 192]);
   assert.deepEqual(pngSize(readBin("icon-512.png")), [512, 512]);
