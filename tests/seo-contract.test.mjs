@@ -11,7 +11,7 @@ const readBin = (f) => readFileSync(`${ROOT}${f}`);
 const EXPECTED_DESC = "Perp and spot trading terminal with an open public paper Lab. Raw trade records, no hype.";
 const EXPECTED_OG = "https://nexustradinglabs.com/og-v2.png";
 const EXPECTED_X = "https://x.com/nexustradinglab";
-const PAGES = ["index.html", "agent-safety.html", "grading.html", "paper.html", "privacy.html"];
+const PAGES = ["index.html", "agent-safety.html", "settlement.html", "paper.html", "privacy.html"];
 
 function pngSize(buf) {
   assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "valid PNG");
@@ -105,7 +105,7 @@ test("robots.txt and sitemap.xml are present and consistent", () => {
   assert.match(read("robots.txt"), /^Allow:\s*\/$/m);
   assert.match(read("robots.txt"), /^Sitemap:\s*https:\/\/nexustradinglabs\.com\/sitemap\.xml$/m);
   const sm = read("sitemap.xml");
-  for (const loc of ["/", "/privacy", "/grading", "/paper", "/agent-safety"]) {
+  for (const loc of ["/", "/privacy", "/settlement", "/paper", "/agent-safety"]) {
     assert.ok(sm.includes(`<loc>https://nexustradinglabs.com${loc}</loc>`), loc);
   }
 });
