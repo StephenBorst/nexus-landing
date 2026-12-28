@@ -11,7 +11,7 @@ const readBin = (f) => readFileSync(`${ROOT}${f}`);
 const EXPECTED_DESC = "Perp and spot trading terminal with an open public paper Lab. Raw trade records, no hype.";
 const EXPECTED_OG = "https://nexustradinglabs.com/og-v3.png";
 const EXPECTED_X = "https://x.com/nexustradinglab";
-const PAGES = ["index.html", "agent-safety.html", "settlement.html", "paper.html", "privacy.html"];
+const PAGES = ["index.html", "agent-safety.html", "settlement.html", "paper.html", "privacy.html", "404.html"];
 
 function pngSize(buf) {
   assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "valid PNG");
@@ -65,7 +65,7 @@ test("JSON-LD is valid, includes Organization and WebApplication on root, and sa
     const html = read(page);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.ok(blocks.length >= 1, `${page}: has JSON-LD`);
-    if (page === "privacy.html") {
+    if (page === "privacy.html" || page === "404.html") {
       assert.ok(blocks.some((b) => b["@type"] === "WebPage"), "privacy.html has WebPage JSON-LD");
     }
     if (page === "index.html") {
