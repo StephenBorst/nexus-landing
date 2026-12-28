@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://oss.orderly.network; connect-src 'self' https://og.nexustradinglabs.com https://api.orderly.org https://api-evm.orderly.org; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://oss.orderly.network; connect-src 'self' https://og.nexustradinglabs.com https://api.orderly.org https://api-evm.orderly.org https://orderly-proxy.stephenpatrick24.workers.dev; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'
 
 # HTML routes: always revalidate so fresh deploys show immediately
 # (no-cache = store in cache but must revalidate via ETag/304).
@@ -18,7 +18,7 @@
   Cache-Control: no-cache
 /privacy
   Cache-Control: no-cache
-/grading
+/settlement
   Cache-Control: no-cache
 /paper
   Cache-Control: no-cache

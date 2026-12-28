@@ -22,9 +22,13 @@ test("strategies, never bots; the retired slogan stays gone", () => {
   }
 });
 
-test("green is for money: the home page's only green rule is .up", () => {
+test("green is for money and live: the home page's only green rules are .up and the LIVE pip", () => {
   const html = read("index.html");
-  assert.deepEqual(html.split("\n").filter((l) => l.includes("var(--green)")).map((l) => l.trim()), [".up{color:var(--green)}"]);
+  assert.deepEqual(html.split("\n").filter((l) => l.includes("var(--green)")).map((l) => l.trim()), [
+    ".up{color:var(--green)}",
+    ".live-dot{font-size:10px;color:var(--green)}",
+    ".live-dot::before{content:'';display:inline-block;vertical-align:1px;margin-right:6px;width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}",
+  ]);
 });
 
 test("every link, icon, image and #section on our own site exists", () => {
