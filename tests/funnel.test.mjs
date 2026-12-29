@@ -23,8 +23,8 @@ function env(over = {}) {
 test("every link into the app maps to a named button and destination from the shared lists", () => {
   const T = "https://trade.nexustradinglabs.com";
   const cases = [
-    [link(`${T}/lab`, "Launch The Lab", { classes: ["nav-cta"] }), "nav_launch", "lab"],
-    [link(`${T}/lab`, "Launch The Lab", { classes: ["btn-primary"] }), "launch_lab", "lab"],
+    [link(`${T}/perp/PERP_ETH_USDC`, "Launch Terminal", { classes: ["nav-cta"] }), "nav_launch", "other"],
+    [link(`${T}/perp/PERP_ETH_USDC`, "Launch Terminal", { classes: ["btn-primary"] }), "launch_lab", "other"],
     [link(`${T}/lab`, "Get PRO"), "get_pro", "lab"],
     [link(`${T}/proof`, "See the proof"), "see_proof", "proof"],
     [link(`${T}/proof`, "See the record →"), "see_record", "proof"],

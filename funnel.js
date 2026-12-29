@@ -17,6 +17,8 @@
     var text = String(a.textContent || "");
     var has = function (c) { return !!(a.classList && a.classList.contains(c)); };
     if (p === "/lab") return { cta: has("nav-cta") ? "nav_launch" : /pro/i.test(text) ? "get_pro" : "launch_lab", dest: "lab" };
+    /* Launch Terminal lands on /perp; the shared enums in funnel.mjs have no perp dest yet, so dest stays "other" and the cta names keep their slot continuity. */
+    if (p.indexOf("/perp") === 0) return { cta: has("nav-cta") ? "nav_launch" : "launch_lab", dest: "other" };
     if (p === "/proof") return { cta: a.id === "rec-head" || /record/i.test(text) ? "see_record" : "see_proof", dest: "proof" };
     if (p === "/feed") return { cta: u.searchParams.get("board") === "x" ? "view_x_board" : "feed", dest: "feed" };
     if (p === "/arena") return { cta: "arena", dest: "arena" };
