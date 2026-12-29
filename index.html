@@ -42,7 +42,7 @@
     @media(max-width:1200px){.nav-links{gap:16px}.nav-links a{font-size:11px}}
     @media(max-width:1060px){nav{padding:0 28px}.nav-links{gap:11px}.nav-links a{font-size:10px;letter-spacing:0.06em}.nav-logo{font-size:17px}}
     @media(max-width:900px){nav{display:flex;justify-content:space-between}.nav-links{display:none}}
-    .ticker{position:relative;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--border);height:36px;margin-top:60px;display:flex;align-items:center}
+    .ticker{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);background:var(--bg);border-bottom:1px solid var(--border);height:36px;margin-top:60px;display:flex;align-items:center}
     .ticker-track{display:flex;animation:ticker 140s linear infinite;white-space:nowrap}
     .ticker-item{display:flex;align-items:center;gap:8px;padding:0 24px;font-size:11px;border-right:1px solid var(--border)}
     .ticker-logo{width:18px;height:18px;border-radius:50%;flex-shrink:0;object-fit:cover}
@@ -59,7 +59,8 @@
     .hero-label{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
     h1{font-family:var(--sans);font-size:clamp(40px,4.6vw,62px);font-weight:600;line-height:1.08;letter-spacing:-0.015em;margin-bottom:20px;color:var(--text)}
     h1 em{font-style:italic;color:var(--text)}
-    .hero-sub{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--fog);max-width:440px;margin-bottom:32px;text-wrap:balance}
+    .hero-sub{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--fog);max-width:440px;margin-bottom:8px;text-wrap:balance}
+    .hero-hook{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--muted);max-width:440px;margin-bottom:32px;text-wrap:balance}
     .hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
     .btn-primary{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:0.02em;padding:11px 29px;min-height:46px}
     .btn-secondary{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
@@ -254,7 +255,8 @@
       .hero-right{padding:0 20px 40px}
       .hero-label{font-size:10px;margin-bottom:16px}
       h1{margin-bottom:14px}
-      .hero-sub{margin-bottom:20px}
+      .hero-sub{margin-bottom:6px}
+      .hero-hook{margin-bottom:20px}
       .stats-header{padding:12px 16px 10px}
       .rec-head{padding:10px 16px}
       .stat-cell{padding:14px 8px 14px 16px}
@@ -342,6 +344,7 @@
     <div class="hero-label">Onchain trading terminal &middot; Built on Orderly</div>
     <h1>Nexus Trading Labs</h1>
     <p class="hero-sub">Trade spot and leveraged crypto, RWAs, indices, and commodities</p>
+    <p class="hero-hook">Every call and strategy settled from public price.</p>
     <div class="hero-actions">
       <a href="https://trade.nexustradinglabs.com/perp/PERP_ETH_USDC" class="btn-primary nx-pill-silver">Launch Terminal</a>
       <a href="#proof" class="btn-secondary">See the proof</a>
